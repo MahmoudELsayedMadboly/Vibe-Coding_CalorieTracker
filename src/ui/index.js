@@ -12,6 +12,7 @@ export { Tabs } from "./Tabs";
 export { Dialog } from "./Dialog";
 export { Stack, Row, Grid, PageHeader } from "./Layout";
 export { AppShell, Brand, NavItem, BottomTabBar } from "./AppShell";
+export { Chat3dIcon, Chat3dTileIcon } from "./icons3d";
 export { useLayout, useGridColumns, LAYOUTS } from "./useLayout";
 export { vars, applyTheme } from "../theme/theme";
 export { lightTheme, breakpoints } from "../theme/tokens";

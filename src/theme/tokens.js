@@ -154,6 +154,8 @@ export const lightTheme = {
     controlSm: "36px", // visual size inside a 44px hit area only
     icon: "20px",
     iconSm: "16px",
+    icon3d: "24px", // 3D image icons in nav
+    icon3dTile: "40px", // 3D image icons in stat tiles
     sidebar: "223px",
     rail: "76px",
     topBar: "64px",

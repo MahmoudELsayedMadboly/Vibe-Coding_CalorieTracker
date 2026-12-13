@@ -1,12 +1,12 @@
 import { useState } from "react";
 import {
-  Home, Users, ClipboardList, MessageSquare, Bell, Settings, Search, Plus, Save, Zap, Apple, Coffee, Moon,
+  Home, Users, ClipboardList, Bell, Settings, Search, Plus, Save, Zap,
   LogOut, User, UtensilsCrossed, Send, Trash2, Beef, Wheat, Droplet,
 } from "lucide-react";
 import { t } from "../../i18n";
 import {
   AppShell, Button, IconButton, Card, CardHeader, StatCard, ValuePill, ProgressBar, StatusChip, Table, Tabs, Dialog,
-  Field, TextInput, Select, Textarea, Checkbox, Stack, Row, Grid,
+  Field, TextInput, Select, Textarea, Checkbox, Stack, Row, Grid, Chat3dIcon, Chat3dTileIcon,
 } from "..";
 
 // Design preview only: sample data, no Supabase, no saving. All labels come
@@ -49,7 +49,7 @@ function CoachHome({ go }) {
         <Grid cols={{ "tablet-landscape": 4 }}>
           <StatCard icon={Users} tone="accent" label={t("nav.clients")} value="24" />
           <StatCard icon={ClipboardList} tone="saffron" label={t("nav.plans")} value="11" />
-          <StatCard icon={MessageSquare} tone="orange" label={t("nav.chat")} value="6" />
+          <StatCard icon={Chat3dTileIcon} tone="neutral" label={t("nav.chat")} value="6" />
           <StatCard icon={Bell} tone="neutral" label={t("nav.notifications")} value="2" />
         </Grid>
       </Card>
@@ -294,7 +294,7 @@ export default function Preview() {
     { id: "home", label: t("nav.home"), icon: Home },
     { id: "log", label: t("nav.log"), icon: UtensilsCrossed },
     { id: "clients", label: t("nav.clients"), icon: Users },
-    { id: "chat", label: t("nav.chat"), icon: MessageSquare, badge: 3 },
+    { id: "chat", label: t("nav.chat"), icon: Chat3dIcon, badge: 3 },
     { id: "profile", label: t("nav.profile"), icon: User },
     { id: "administration", label: t("nav.administration"), icon: Settings },
   ];

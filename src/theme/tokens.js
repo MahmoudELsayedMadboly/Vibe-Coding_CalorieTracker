@@ -6,84 +6,83 @@
 // (Style & Component page). A second theme (dark mode, brand variants) is
 // just another object with the same shape passed to applyTheme().
 //
-// Accessibility deviation from the Figma file: its Gray-20 (#8A8C90) is only
-// 3.4:1 on white, below the 4.5:1 body-text minimum, so secondary text uses
-// `textMuted` (#696C72, 5.1:1 on white, 4.7:1 on the cream page). #8A8C90 is
-// kept as `textSubtle` for icons and decorative strokes only.
+// Palette: Nutrigo's layout and components, toned down to an enterprise look
+// (Mahmoud, 2026-12-13: "more enterprise & professional"): deep green
+// primary, neutral grey surfaces, warm tones only as small accents, Inter,
+// tighter radii, hairline borders. Every text pair meets 4.5:1.
 
 export const lightTheme = {
   color: {
-    // Surfaces
-    page: "#F9F4F2", // Cream-BG
-    surface: "#FFFFFF", // cards, nav, tables
-    surfaceSubtle: "#F6F6F7", // Gray-BG-Subtle: value pills, zebra, inputs
-    surfaceMuted: "#F2F3F4", // Gray-BG
-    surfaceCream: "#F9F4F2", // logout / quiet buttons on white
+    // Surfaces (neutral, cool greys; no cream)
+    page: "#F5F6F8",
+    surface: "#FFFFFF",
+    surfaceSubtle: "#F8F9FA", // value pills, row hover
+    surfaceMuted: "#EEF0F3",
+    surfaceCream: "#F1F3F5", // quiet buttons (name kept for compatibility)
 
     // Text
-    text: "#272932", // Black
-    textStrong: "#00070F",
-    textSecondary: "#52545B", // Gray-30
-    textMuted: "#696C72", // AA-safe secondary text
-    textSubtle: "#8A8C90", // Gray-20: icons and decoration only
-    textOnAccent: "#272932",
+    text: "#1A2230",
+    textStrong: "#0B1220",
+    textSecondary: "#3D4654",
+    textMuted: "#5B6472", // 6.0:1 on white, 5.5:1 on page
+    textSubtle: "#8A93A0", // icons and decoration only
+    textOnAccent: "#FFFFFF",
     textInverse: "#FFFFFF",
 
     // Lines
-    border: "#E1E1E2", // Gray-Line
-    borderStrong: "#B3B7BA", // Gray-10
-    focusRing: "#4A6B10",
+    border: "#E3E6EA",
+    borderStrong: "#C5CBD3",
+    focusRing: "#1E6B52",
 
-    // Brand
-    accent: "#C2E66E", // Green (lime): primary buttons, active nav
-    accentHover: "#B2D95A",
-    accentPressed: "#A3CC4A",
-    accentSoft: "#EEF8D6",
-    accentText: "#3E5C0A", // lime-family text on white / soft lime
-    saffron: "#FFCB65",
-    saffronSoft: "#FFF6E0",
-    orange: "#FFA257", // highlights, badges
-    orangeSoft: "#FFF2E8", // Orange-Subtle
-    orangeText: "#8A4B0F",
+    // Brand: deep, desaturated green as primary; warm tones only as small accents
+    accent: "#1E6B52",
+    accentHover: "#185A45",
+    accentPressed: "#134A39",
+    accentSoft: "#E7F1ED",
+    accentText: "#1E6B52",
+    saffron: "#9A6212", // amber accent (icons/text)
+    saffronSoft: "#FDF3E1",
+    orange: "#B4532A", // rust accent (badges, dots)
+    orangeSoft: "#FCEDE6",
+    orangeText: "#A3361F",
 
     // Status (chips, alerts)
-    success: "#4A6B10",
-    successSoft: "#EEF8D6",
-    warning: "#8A4B0F",
-    warningSoft: "#FFF2E8",
+    success: "#1E6B52",
+    successSoft: "#E7F1ED",
+    warning: "#8A5A0B",
+    warningSoft: "#FDF3E1",
     danger: "#B42318",
-    dangerStrong: "#FF434E", // Red-30: dots, icons
-    dangerSoft: "#FFE1E3", // Red-10
-    dangerSubtle: "#FFF4F4",
-    info: "#1F5F99",
-    infoStrong: "#3384C6", // Blue-Dark
-    infoSoft: "#E8F5FF", // Blue-Subtle
-    neutral: "#52545B",
-    neutralSoft: "#F2F3F4",
+    dangerStrong: "#D92D20",
+    dangerSoft: "#FDECEA",
+    dangerSubtle: "#FEF6F5",
+    info: "#1D4E89",
+    infoStrong: "#2E6BB8",
+    infoSoft: "#E8F0FA",
+    neutral: "#3D4654",
+    neutralSoft: "#EEF0F3",
 
     // Macros (charts, macro pills)
-    macroProtein: "#FFA257",
-    macroCarbs: "#FFCB65",
-    macroFat: "#C2E66E",
+    macroProtein: "#B4532A",
+    macroCarbs: "#C08A2E",
+    macroFat: "#1E6B52",
 
-    overlay: "rgba(0, 7, 15, 0.45)",
-    disabledBg: "#F2F3F4",
-    disabledText: "#8A8C90",
+    overlay: "rgba(11, 18, 32, 0.45)",
+    disabledBg: "#EEF0F3",
+    disabledText: "#8A93A0",
   },
 
   font: {
-    family: "'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif",
-    familyNumeric: "'Poppins', system-ui, sans-serif",
+    family: "'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif",
+    familyNumeric: "'Inter', system-ui, sans-serif",
   },
 
-  // Sizes follow the Figma type scale (Heading / Title / Button / Paragraph).
   fontSize: {
     xs: "11px",
     sm: "12px",
     md: "14px",
     lg: "16px",
     xl: "18px",
-    "2xl": "22px",
+    "2xl": "20px",
     "3xl": "28px",
     "4xl": "32px",
   },
@@ -105,20 +104,20 @@ export const lightTheme = {
   },
 
   radius: {
-    sm: "6px", // value pills
-    md: "10px", // small buttons
-    lg: "12px", // buttons, inputs, icon buttons
-    xl: "14px", // nav items
-    "2xl": "16px", // cards, stat icon tiles
-    pill: "999px", // chips
+    sm: "4px", // value pills, checkboxes
+    md: "6px", // chips, small controls
+    lg: "8px", // buttons, inputs, icon buttons
+    xl: "8px", // nav items
+    "2xl": "10px", // cards, dialogs
+    pill: "999px", // count badges
   },
 
   shadow: {
     none: "none",
-    card: "0 1px 2px rgba(0, 7, 15, 0.04)",
-    raised: "0 4px 16px rgba(0, 7, 15, 0.08)",
-    dialog: "0 16px 48px rgba(0, 7, 15, 0.18)",
-    nav: "0 -1px 0 #E1E1E2",
+    card: "0 1px 2px rgba(16, 24, 40, 0.05)",
+    raised: "0 4px 12px rgba(16, 24, 40, 0.08)",
+    dialog: "0 12px 32px rgba(16, 24, 40, 0.16)",
+    nav: "0 -1px 0 #E3E6EA",
   },
 
   size: {
@@ -143,6 +142,9 @@ export const lightTheme = {
 // Breakpoints and layout modes. These are the only numbers that cannot be CSS
 // variables (media queries can't read them), so JS decides the layout and
 // sets data-layout on the shell; CSS styles by that attribute.
+export const fontStylesheet =
+  "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap";
+
 export const breakpoints = {
   phoneMax: 599, // shortest side below 600 = phone
   tabletLandscapeMin: 1024, // width at or above this = full sidebar

@@ -213,7 +213,7 @@ function Chat() {
         {msgs.map((m, i) => (
           <div key={i} style={{
             alignSelf: m.me ? "flex-end" : "flex-start", maxWidth: "80%", padding: "var(--ct-space-3) var(--ct-space-4)",
-            borderRadius: "var(--ct-radius-2xl)", background: m.me ? "var(--ct-color-accent)" : "var(--ct-color-surface-subtle)",
+            borderRadius: "var(--ct-radius-2xl)", background: m.me ? "var(--ct-color-accent-soft)" : "var(--ct-color-surface-muted)",
           }}>
             <div>{m.text}</div>
             <div className="ct-text-muted" style={{ fontSize: "var(--ct-font-size-xs)", textAlign: "end" }}>{m.time}</div>

@@ -3,11 +3,10 @@
 //   style={{ color: vars.color.textMuted, padding: vars.space[4] }}
 // Swapping themes later (dark mode) = applyTheme(darkTheme); nothing else.
 
-import { lightTheme } from "./tokens";
+import { lightTheme, fontStylesheet } from "./tokens";
 
 const PREFIX = "--ct";
-const FONT_HREF =
-  "https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap";
+const FONT_HREF = fontStylesheet;
 
 function cssName(group, key) {
   return `${PREFIX}-${group}-${String(key).replace(/[A-Z]/g, (m) => "-" + m.toLowerCase())}`;

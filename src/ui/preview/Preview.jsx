@@ -3,7 +3,10 @@ import {
   Home, Users, ClipboardList, Bell, Settings, Search, Plus, Save, Zap,
   LogOut, User, UtensilsCrossed, Send, Trash2, Beef, Wheat, Droplet,
 } from "lucide-react";
-import { t } from "../../i18n";
+import { t, useLanguage } from "../../i18n";
+import { LoginScreen } from "../../screens/auth/LoginScreen";
+import { PasswordGateScreen } from "../../screens/auth/PasswordGateScreen";
+import { AuthStatusScreen } from "../../screens/auth/AuthLayout";
 import {
   AppShell, Button, IconButton, Card, CardHeader, StatCard, ValuePill, ProgressBar, StatusChip, Table, Tabs, Dialog,
   Field, TextInput, Select, Textarea, Checkbox, Stack, Row, Grid, Chat3dIcon, Chat3dTileIcon,
@@ -288,8 +291,58 @@ function Components() {
   );
 }
 
+// Simulated sign-in flow: Log in -> Set new password -> app. Log out returns
+// here. Nothing is sent anywhere.
+function useDemoAuth() {
+  const [stage, setStage] = useState("login"); // login | loading | gate | app
+  const [mode, setMode] = useState("login");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState(null);
+  const [notice, setNotice] = useState(null);
+  const [newPw, setNewPw] = useState("");
+  const [confirm, setConfirm] = useState("");
+  const [gateError, setGateError] = useState(null);
+  const wait = (fn) => { setBusy(true); setTimeout(() => { setBusy(false); fn(); }, 700); };
+  return {
+    stage,
+    login: {
+      authMode: mode, email, onEmailChange: setEmail, password, onPasswordChange: setPassword, busy, error, notice,
+      onSubmit: () => {
+        setError(null); setNotice(null);
+        if (!email || !password) return setError(t("auth.errors.missingFields"));
+        wait(() => {
+          if (mode === "signup") return setNotice(t("auth.signupNotice"));
+          setStage("loading");
+          setTimeout(() => setStage("gate"), 900);
+        });
+      },
+      onToggleMode: () => { setMode(mode === "signup" ? "login" : "signup"); setError(null); setNotice(null); },
+      languageToggle: { lang: "ar", label: t("language.ar"), onClick: () => {} },
+    },
+    gate: {
+      status: "required", password: newPw, onPasswordChange: setNewPw, confirm, onConfirmChange: setConfirm, busy, error: gateError,
+      onSubmit: () => {
+        setGateError(null);
+        if (newPw.length < 8) return setGateError(t("password.tooShort8"));
+        if (newPw !== confirm) return setGateError(t("password.mismatch"));
+        wait(() => setStage("app"));
+      },
+      onRetry: () => {},
+      onLogout: () => setStage("login"),
+    },
+    logout: () => { setStage("login"); setPassword(""); setNewPw(""); setConfirm(""); },
+  };
+}
+
 export default function Preview() {
+  useLanguage();
+  const auth = useDemoAuth();
   const [view, setView] = useState("home");
+  if (auth.stage === "login") return <LoginScreen {...auth.login} />;
+  if (auth.stage === "loading") return <AuthStatusScreen message={t("app.loadingData")} />;
+  if (auth.stage === "gate") return <PasswordGateScreen {...auth.gate} />;
   const nav = [
     { id: "home", label: t("nav.home"), icon: Home },
     { id: "log", label: t("nav.log"), icon: UtensilsCrossed },
@@ -307,7 +360,7 @@ export default function Preview() {
       onNavigate={setView}
       title={nav.find((n) => n.id === view)?.label}
       actions={<><IconButton icon={Bell} label={t("nav.notifications")} dot /><IconButton icon={User} label={t("nav.account")} /></>}
-      footerItem={{ label: t("app.logOut"), icon: LogOut, onSelect: () => {} }}
+      footerItem={{ label: t("app.logOut"), icon: LogOut, onSelect: auth.logout }}
     >
       {screens[view]}
     </AppShell>

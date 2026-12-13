@@ -1,27 +1,314 @@
 import { useState } from "react";
-import { Home, Users, ClipboardList, MessageSquare, Bell, Settings, Search, Plus, Save, Zap, Apple, Coffee, Moon, LogOut, User } from "lucide-react";
+import {
+  Home, Users, ClipboardList, MessageSquare, Bell, Settings, Search, Plus, Save, Zap, Apple, Coffee, Moon,
+  LogOut, User, UtensilsCrossed, Send, Trash2, Beef, Wheat, Droplet,
+} from "lucide-react";
 import { t } from "../../i18n";
 import {
   AppShell, Button, IconButton, Card, CardHeader, StatCard, ValuePill, StatusChip, Table, Tabs, Dialog,
   Field, TextInput, Select, Textarea, Checkbox, Stack, Row, Grid,
 } from "..";
 
-// Sample data only; every visible word comes from an existing t() key.
+// Design preview only: sample data, no Supabase, no saving. All labels come
+// from existing t() keys; names and foods below are sample data.
+const CLIENTS = [
+  { name: "Sara Ahmed", status: "active", target: 1800, today: 1640, plan: "2026-11-01" },
+  { name: "Omar Khaled", status: "active", target: 2400, today: 2710, plan: "2026-10-15" },
+  { name: "Lina Youssef", status: "invited", target: 1650, today: 0, plan: "2026-12-10" },
+  { name: "Karim Nabil", status: "inactive", target: 2100, today: 0, plan: "2026-08-20" },
+  { name: "Mona Fathy", status: "active", target: 1900, today: 1720, plan: "2026-11-20" },
+];
+
+const MEALS_TODAY = [
+  { meal: "breakfast", food: "Oats with banana & honey", g: 250, k: 390 },
+  { meal: "breakfast", food: "Boiled eggs", g: 100, k: 155 },
+  { meal: "lunch", food: "Grilled chicken breast", g: 200, k: 330 },
+  { meal: "lunch", food: "Brown rice", g: 180, k: 200 },
+  { meal: "snack", food: "Greek yogurt", g: 170, k: 100 },
+  { meal: "dinner", food: "Tuna salad", g: 220, k: 260 },
+];
+
+const MESSAGES = [
+  { me: false, text: "Great job hitting your protein yesterday! How did training go?", time: "09:12" },
+  { me: true, text: "Thanks coach, legs day was hard but done 💪", time: "09:20" },
+  { me: false, text: "Nice. Add 100 g rice after training today.", time: "09:22" },
+];
+
+const mealName = (m) =>
+  ({ breakfast: t("meals.breakfast"), lunch: t("meals.lunch"), snack: t("meals.snack"), dinner: t("meals.dinner") })[m];
+const mealTone = { breakfast: "accent", lunch: "saffron", snack: "orange", dinner: "neutral" };
+const statusChip = (s) =>
+  s === "active" ? <StatusChip tone="success">{t("status.active")}</StatusChip>
+  : s === "invited" ? <StatusChip tone="info">{t("status.invited")}</StatusChip>
+  : <StatusChip tone="neutral">{t("status.inactive")}</StatusChip>;
+
+function Progress({ value, max }) {
+  const pct = Math.min(100, Math.round((value / max) * 100));
+  const over = value > max;
+  return (
+    <div style={{ background: "var(--ct-color-surface-muted)", borderRadius: "var(--ct-radius-pill)", height: "var(--ct-space-2)", overflow: "hidden" }}>
+      <div style={{ width: `${pct}%`, height: "100%", background: over ? "var(--ct-color-danger-strong)" : "var(--ct-color-accent)" }} />
+    </div>
+  );
+}
+
+function CoachHome({ go }) {
+  return (
+    <Stack gap={6}>
+      <Card>
+        <Grid cols={{ "tablet-landscape": 4 }}>
+          <StatCard icon={Users} tone="accent" label={t("nav.clients")} value="24" />
+          <StatCard icon={ClipboardList} tone="saffron" label={t("nav.plans")} value="11" />
+          <StatCard icon={MessageSquare} tone="orange" label={t("nav.chat")} value="6" />
+          <StatCard icon={Bell} tone="neutral" label={t("nav.notifications")} value="2" />
+        </Grid>
+      </Card>
+      <Grid cols={{ "tablet-landscape": 2 }}>
+        <Card padded>
+          <CardHeader title={t("nav.clients")} actions={<Button variant="link" onClick={() => go("clients")}>{t("nav.clients")}</Button>} />
+          <Stack gap={4}>
+            {CLIENTS.filter((c) => c.status === "active").map((c) => (
+              <Stack key={c.name} gap={2}>
+                <Row justify="between">
+                  <strong>{c.name}</strong>
+                  <span className="ct-text-muted">{t("log.ofTarget", { actual: c.today, target: c.target })}</span>
+                </Row>
+                <Progress value={c.today} max={c.target} />
+              </Stack>
+            ))}
+          </Stack>
+        </Card>
+        <Card padded>
+          <CardHeader title={t("nav.chat")} />
+          <Stack gap={3}>
+            {MESSAGES.slice(0, 2).map((m, i) => (
+              <Row key={i} gap={3} align="flex-start">
+                <span className="ct-stat-icon ct-stat-icon--saffron" style={{ width: "var(--ct-size-control)", height: "var(--ct-size-control)", borderRadius: "var(--ct-radius-lg)" }}>
+                  <User />
+                </span>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <Row justify="between"><strong>{CLIENTS[i].name}</strong><span className="ct-text-muted">{m.time}</span></Row>
+                  <div className="ct-text-muted">{m.text}</div>
+                </div>
+              </Row>
+            ))}
+          </Stack>
+        </Card>
+      </Grid>
+    </Stack>
+  );
+}
+
+function Clients() {
+  const [q, setQ] = useState("");
+  const rows = CLIENTS.filter((c) => c.name.toLowerCase().includes(q.toLowerCase()));
+  return (
+    <Card>
+      <CardHeader actions={<Button icon={Plus}>{t("nav.clients")}</Button>}>
+        <div style={{ flex: 1, minWidth: "calc(var(--ct-space-12) * 4)" }}>
+          <TextInput icon={Search} value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("log.filterBy")} aria-label={t("log.filterBy")} />
+        </div>
+      </CardHeader>
+      <Table caption={t("nav.clients")}>
+        <thead>
+          <tr>
+            <th>{t("profile.name")}</th>
+            <th>{t("profile.planDates")}</th>
+            <th className="ct-num">{t("plan.dailyTarget")}</th>
+            <th className="ct-num">{t("log.dailyTotal")}</th>
+            <th />
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((c) => (
+            <tr key={c.name}>
+              <td><strong>{c.name}</strong></td>
+              <td>{c.plan}</td>
+              <td className="ct-num">{t("units.kcalValue", { value: c.target })}</td>
+              <td className="ct-num">{c.today ? <ValuePill value={t("units.kcalValue", { value: c.today })} /> : <span className="ct-text-muted">{t("history.notLogged")}</span>}</td>
+              <td>{statusChip(c.status)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </Table>
+    </Card>
+  );
+}
+
+function DailyLog() {
+  const [rows, setRows] = useState(MEALS_TODAY);
+  const [open, setOpen] = useState(false);
+  const total = rows.reduce((s, r) => s + r.k, 0);
+  return (
+    <Stack gap={6}>
+      <Card>
+        <Grid cols={{ "tablet-landscape": 4 }}>
+          <StatCard icon={Zap} tone="accent" label={t("log.dailyTotal")} value={total.toLocaleString()} unit={t("units.kcal")} footer={t("log.ofTarget", { actual: total, target: 1800 })} />
+          <StatCard icon={Wheat} tone="saffron" label={t("plan.carbs")} value="182" unit="g" />
+          <StatCard icon={Beef} tone="orange" label={t("plan.protein")} value="121" unit="g" />
+          <StatCard icon={Droplet} tone="neutral" label={t("plan.fat")} value="48" unit="g" />
+        </Grid>
+      </Card>
+      <Card>
+        <CardHeader title={t("log.myMeals")} actions={<Button icon={Plus} onClick={() => setOpen(true)}>{t("log.addMeal")}</Button>} />
+        <Table caption={t("log.myMeals")}>
+          <thead>
+            <tr>
+              <th>{t("log.logUnder")}</th>
+              <th>{t("log.itemName")}</th>
+              <th className="ct-num">{t("log.gramsHeader")}</th>
+              <th className="ct-num">{t("log.caloriesHeader")}</th>
+              <th />
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r, i) => (
+              <tr key={i}>
+                <td><StatusChip tone={mealTone[r.meal]}>{mealName(r.meal)}</StatusChip></td>
+                <td>{r.food}</td>
+                <td className="ct-num"><ValuePill value={t("units.gramsValue", { value: r.g })} /></td>
+                <td className="ct-num">{t("units.kcalValue", { value: r.k })}</td>
+                <td className="ct-num">
+                  <IconButton icon={Trash2} label={t("log.removeEntry")} variant="ghost" onClick={() => setRows(rows.filter((_, j) => j !== i))} />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </Table>
+      </Card>
+      <Dialog
+        open={open}
+        onClose={() => setOpen(false)}
+        title={t("log.addMeal")}
+        closeLabel={t("common.close")}
+        actions={
+          <>
+            <Button variant="secondary" onClick={() => setOpen(false)}>{t("common.close")}</Button>
+            <Button icon={Plus} onClick={() => { setRows([...rows, { meal: "snack", food: "Apple", g: 150, k: 78 }]); setOpen(false); }}>{t("log.logItem")}</Button>
+          </>
+        }
+      >
+        <Field label={t("log.logUnder")}>
+          {(p) => (
+            <Select {...p}>
+              <option>{t("meals.breakfast")}</option><option>{t("meals.lunch")}</option><option>{t("meals.snack")}</option><option>{t("meals.dinner")}</option>
+            </Select>
+          )}
+        </Field>
+        <Field label={t("log.fromList")}>{(p) => <TextInput {...p} icon={Search} placeholder={t("log.allFoods")} />}</Field>
+        <Field label={t("log.gramsHeader")}>{(p) => <TextInput {...p} inputMode="numeric" defaultValue="150" />}</Field>
+      </Dialog>
+    </Stack>
+  );
+}
+
+function Chat() {
+  const [msgs, setMsgs] = useState(MESSAGES);
+  const [text, setText] = useState("");
+  const send = () => { if (text.trim()) { setMsgs([...msgs, { me: true, text, time: "now" }]); setText(""); } };
+  return (
+    <Card padded>
+      <CardHeader title={t("chat.yourCoach")} />
+      <Stack gap={3} style={{ marginBottom: "var(--ct-space-5)" }}>
+        {msgs.map((m, i) => (
+          <div key={i} style={{
+            alignSelf: m.me ? "flex-end" : "flex-start", maxWidth: "80%", padding: "var(--ct-space-3) var(--ct-space-4)",
+            borderRadius: "var(--ct-radius-2xl)", background: m.me ? "var(--ct-color-accent)" : "var(--ct-color-surface-subtle)",
+          }}>
+            <div>{m.text}</div>
+            <div className="ct-text-muted" style={{ fontSize: "var(--ct-font-size-xs)", textAlign: "end" }}>{m.time}</div>
+          </div>
+        ))}
+      </Stack>
+      <Row gap={2} style={{ flexWrap: "nowrap" }}>
+        <TextInput value={text} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => e.key === "Enter" && send()} placeholder={t("chat.placeholder")} aria-label={t("chat.placeholder")} />
+        <IconButton icon={Send} label={t("common.send")} variant="outline" onClick={send} />
+      </Row>
+    </Card>
+  );
+}
+
+function Profile() {
+  const [tab, setTab] = useState("basic");
+  const [goal, setGoal] = useState("cut");
+  return (
+    <Card padded>
+      <Tabs label={t("nav.profile")} value={tab} onChange={setTab} items={[{ id: "basic", label: t("profile.basicInfo") }, { id: "goal", label: t("profile.goal") }]} />
+      <div style={{ marginTop: "var(--ct-space-5)" }}>
+        {tab === "basic" ? (
+          <Grid cols={{ "tablet-landscape": 2, "phone-landscape": 2 }} gap={4}>
+            <Field label={t("profile.name")}>{(p) => <TextInput {...p} defaultValue="Sara Ahmed" />}</Field>
+            <Field label={t("profile.mobile")}>{(p) => <TextInput {...p} defaultValue="+20 100 000 0000" />}</Field>
+            <Field label={t("profile.height")}>{(p) => <TextInput {...p} defaultValue="165" inputMode="numeric" />}</Field>
+            <Field label={t("profile.startingWeight")} hint={t("profile.weightLocked")}>{(p) => <TextInput {...p} defaultValue="72" disabled />}</Field>
+            <Field label={t("profile.activity")}>
+              {(p) => <Select {...p}><option>{t("activity.light")}</option><option>{t("activity.moderate")}</option></Select>}
+            </Field>
+            <Field label={t("profile.healthNotes")}>{(p) => <Textarea {...p} placeholder={t("profile.healthNotesPlaceholder")} />}</Field>
+          </Grid>
+        ) : (
+          <Stack gap={4}>
+            <Row gap={2}>
+              {["cut", "maintain", "bulk"].map((g) => (
+                <Button key={g} variant={goal === g ? "primary" : "secondary"} onClick={() => setGoal(g)}>
+                  {{ cut: t("profile.cut"), maintain: t("profile.maintain"), bulk: t("profile.bulk") }[g]}
+                </Button>
+              ))}
+            </Row>
+            <Checkbox label={t("notifications.dailySummary")} defaultChecked />
+            <Checkbox label={t("notifications.warnLimit")} />
+          </Stack>
+        )}
+      </div>
+      <Row justify="end" style={{ marginTop: "var(--ct-space-4)" }}>
+        <Button icon={Save}>{t("profile.saveConfig")}</Button>
+      </Row>
+    </Card>
+  );
+}
+
+function Components() {
+  return (
+    <Grid>
+      <Card padded>
+        <CardHeader title={t("common.save")} />
+        <Stack gap={3}>
+          <Row><Button icon={Save}>{t("common.save")}</Button><Button variant="secondary">{t("common.close")}</Button></Row>
+          <Row><Button variant="highlight" icon={Plus}>{t("log.logItem")}</Button><Button variant="danger">{t("log.removeEntry")}</Button></Row>
+          <Row><Button variant="link">{t("log.clearFilter")}</Button><Button disabled>{t("common.saving")}</Button></Row>
+          <Row><IconButton icon={Search} label={t("log.filterBy")} variant="outline" /><IconButton icon={Bell} label={t("nav.notifications")} dot /></Row>
+        </Stack>
+      </Card>
+      <Card padded>
+        <CardHeader title={t("nav.users")} />
+        <Row gap={2}>
+          <StatusChip tone="success">{t("status.active")}</StatusChip>
+          <StatusChip tone="neutral">{t("status.inactive")}</StatusChip>
+          <StatusChip tone="info">{t("status.invited")}</StatusChip>
+          <StatusChip tone="warning">{t("status.draft")}</StatusChip>
+          <StatusChip tone="danger">{t("status.exceeded")}</StatusChip>
+          <StatusChip tone="success">{t("status.onTarget")}</StatusChip>
+        </Row>
+      </Card>
+      <Card padded>
+        <CardHeader title={t("log.caloriesPer100")} />
+        <Field label={t("log.itemName")} error={t("log.selectOrType")}>{(p) => <TextInput {...p} />}</Field>
+      </Card>
+    </Grid>
+  );
+}
+
 export default function Preview() {
   const [view, setView] = useState("home");
-  const [tab, setTab] = useState("log");
-  const [open, setOpen] = useState(false);
-  const [checked, setChecked] = useState(true);
-
   const nav = [
     { id: "home", label: t("nav.home"), icon: Home },
+    { id: "log", label: t("nav.log"), icon: UtensilsCrossed },
     { id: "clients", label: t("nav.clients"), icon: Users },
-    { id: "plans", label: t("nav.plans"), icon: ClipboardList },
-    { id: "chat", label: t("nav.chat"), icon: MessageSquare, badge: 6 },
-    { id: "notifications", label: t("nav.notifications"), icon: Bell, badge: 2 },
+    { id: "chat", label: t("nav.chat"), icon: MessageSquare, badge: 3 },
+    { id: "profile", label: t("nav.profile"), icon: User },
     { id: "administration", label: t("nav.administration"), icon: Settings },
   ];
-
+  const screens = { home: <CoachHome go={setView} />, log: <DailyLog />, clients: <Clients />, chat: <Chat />, profile: <Profile />, administration: <Components /> };
   return (
     <AppShell
       appName={t("app.title")}
@@ -29,130 +316,10 @@ export default function Preview() {
       currentId={view}
       onNavigate={setView}
       title={nav.find((n) => n.id === view)?.label}
-      actions={
-        <>
-          <IconButton icon={Bell} label={t("nav.notifications")} dot />
-          <IconButton icon={User} label={t("nav.account")} />
-        </>
-      }
+      actions={<><IconButton icon={Bell} label={t("nav.notifications")} dot /><IconButton icon={User} label={t("nav.account")} /></>}
       footerItem={{ label: t("app.logOut"), icon: LogOut, onSelect: () => {} }}
     >
-      <Stack gap={6}>
-        <Card>
-          <Grid cols={{ "tablet-landscape": 4 }}>
-            <StatCard icon={Zap} tone="accent" label={t("units.kcal")} value="1,850" unit={t("units.kcal")} />
-            <StatCard icon={Apple} tone="saffron" label={t("meals.breakfast")} value="420" unit={t("units.kcal")} />
-            <StatCard icon={Coffee} tone="orange" label={t("meals.lunch")} value="610" unit={t("units.kcal")} />
-            <StatCard icon={Moon} tone="neutral" label={t("meals.dinner")} value="540" unit={t("units.kcal")} />
-          </Grid>
-        </Card>
-
-        <Grid>
-          <Card padded>
-            <CardHeader title={t("log.addMeal")} />
-            <Field label={t("log.itemName")}>{(p) => <TextInput {...p} placeholder={t("log.itemName")} />}</Field>
-            <Field label={t("log.logUnder")} hint={t("log.manualEntry")}>
-              {(p) => (
-                <Select {...p}>
-                  <option>{t("meals.breakfast")}</option>
-                  <option>{t("meals.lunch")}</option>
-                </Select>
-              )}
-            </Field>
-            <Field label={t("log.caloriesPer100")} error={t("common.genericError")}>{(p) => <TextInput {...p} inputMode="numeric" />}</Field>
-            <Field label={t("feedback.ideaLabel")}>{(p) => <Textarea {...p} placeholder={t("feedback.ideaPlaceholder")} />}</Field>
-            <Checkbox label={t("common.on")} checked={checked} onChange={(e) => setChecked(e.target.checked)} />
-          </Card>
-
-          <Card padded>
-            <CardHeader title={t("nav.profile")} />
-            <Stack gap={3}>
-              <Row>
-                <Button icon={Save}>{t("common.save")}</Button>
-                <Button variant="secondary">{t("common.close")}</Button>
-              </Row>
-              <Row>
-                <Button variant="highlight" icon={Plus}>{t("log.logItem")}</Button>
-                <Button variant="danger">{t("log.removeEntry")}</Button>
-              </Row>
-              <Row>
-                <Button variant="link">{t("log.clearFilter")}</Button>
-                <Button disabled>{t("common.saving")}</Button>
-              </Row>
-              <Row>
-                <IconButton icon={Search} label={t("log.filterBy")} variant="outline" />
-                <IconButton icon={Settings} label={t("nav.configuration")} variant="ghost" />
-              </Row>
-              <Button block onClick={() => setOpen(true)}>{t("common.send")}</Button>
-            </Stack>
-          </Card>
-
-          <Card padded>
-            <CardHeader title={t("nav.users")} />
-            <Row gap={2}>
-              <StatusChip tone="success">{t("status.active")}</StatusChip>
-              <StatusChip tone="neutral">{t("status.inactive")}</StatusChip>
-              <StatusChip tone="info">{t("status.invited")}</StatusChip>
-              <StatusChip tone="warning">{t("status.draft")}</StatusChip>
-              <StatusChip tone="danger">{t("status.exceeded")}</StatusChip>
-              <StatusChip tone="accent">{t("meals.breakfast")}</StatusChip>
-              <StatusChip tone="saffron">{t("meals.lunch")}</StatusChip>
-              <StatusChip tone="orange">{t("meals.snack")}</StatusChip>
-            </Row>
-          </Card>
-
-          <Card className="ct-span-all">
-            <CardHeader title={t("log.myMeals")} actions={<Button icon={Plus}>{t("log.addMeal")}</Button>} />
-            <Tabs
-              label={t("nav.configuration")}
-              value={tab}
-              onChange={setTab}
-              items={[
-                { id: "log", label: t("nav.log") },
-                { id: "history", label: t("nav.history") },
-                { id: "plan", label: t("nav.plans") },
-              ]}
-            />
-            <Table caption={t("log.myMeals")}>
-              <thead>
-                <tr>
-                  <th>{t("common.date")}</th>
-                  <th>{t("log.logUnder")}</th>
-                  <th>{t("log.itemName")}</th>
-                  <th className="ct-num">{t("log.gramsHeader")}</th>
-                  <th className="ct-num">{t("log.caloriesHeader")}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {[["2026-12-13", t("meals.breakfast"), "accent", 120, 310], ["2026-12-13", t("meals.lunch"), "saffron", 250, 540], ["2026-12-12", t("meals.snack"), "orange", 40, 180]].map(([d, m, tone, g, k], i) => (
-                  <tr key={i} aria-selected={i === 1 ? true : undefined}>
-                    <td>{d}</td>
-                    <td><StatusChip tone={tone}>{m}</StatusChip></td>
-                    <td>{m}</td>
-                    <td className="ct-num"><ValuePill value={t("units.gramsValue", { value: g })} /></td>
-                    <td className="ct-num">{t("units.kcalValue", { value: k })}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </Table>
-          </Card>
-        </Grid>
-      </Stack>
-
-      <Dialog
-        open={open}
-        onClose={() => setOpen(false)}
-        title={t("feedback.bugLabel")}
-        closeLabel={t("common.close")}
-        actions={
-          <>
-            <Button variant="secondary" onClick={() => setOpen(false)}>{t("common.close")}</Button>
-            <Button onClick={() => setOpen(false)}>{t("common.send")}</Button>
-          </>
-        }
-      >
-        <Field label={t("feedback.bugLabel")}>{(p) => <Textarea {...p} placeholder={t("feedback.bugPlaceholder")} />}</Field>
-      </Dialog>
+      {screens[view]}
     </AppShell>
   );
 }

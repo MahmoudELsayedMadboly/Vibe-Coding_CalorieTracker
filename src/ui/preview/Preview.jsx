@@ -5,7 +5,7 @@ import {
 } from "lucide-react";
 import { t } from "../../i18n";
 import {
-  AppShell, Button, IconButton, Card, CardHeader, StatCard, ValuePill, StatusChip, Table, Tabs, Dialog,
+  AppShell, Button, IconButton, Card, CardHeader, StatCard, ValuePill, ProgressBar, StatusChip, Table, Tabs, Dialog,
   Field, TextInput, Select, Textarea, Checkbox, Stack, Row, Grid,
 } from "..";
 
@@ -42,16 +42,6 @@ const statusChip = (s) =>
   : s === "invited" ? <StatusChip tone="info">{t("status.invited")}</StatusChip>
   : <StatusChip tone="neutral">{t("status.inactive")}</StatusChip>;
 
-function Progress({ value, max }) {
-  const pct = Math.min(100, Math.round((value / max) * 100));
-  const over = value > max;
-  return (
-    <div style={{ background: "var(--ct-color-surface-muted)", borderRadius: "var(--ct-radius-pill)", height: "var(--ct-space-2)", overflow: "hidden" }}>
-      <div style={{ width: `${pct}%`, height: "100%", background: over ? "var(--ct-color-danger-strong)" : "var(--ct-color-accent)" }} />
-    </div>
-  );
-}
-
 function CoachHome({ go }) {
   return (
     <Stack gap={6}>
@@ -64,7 +54,7 @@ function CoachHome({ go }) {
         </Grid>
       </Card>
       <Grid cols={{ "tablet-landscape": 2 }}>
-        <Card padded>
+        <Card padded interactive>
           <CardHeader title={t("nav.clients")} actions={<Button variant="link" onClick={() => go("clients")}>{t("nav.clients")}</Button>} />
           <Stack gap={4}>
             {CLIENTS.filter((c) => c.status === "active").map((c) => (
@@ -73,12 +63,12 @@ function CoachHome({ go }) {
                   <strong>{c.name}</strong>
                   <span className="ct-text-muted">{t("log.ofTarget", { actual: c.today, target: c.target })}</span>
                 </Row>
-                <Progress value={c.today} max={c.target} />
+                <ProgressBar value={c.today} max={c.target} label={c.name} />
               </Stack>
             ))}
           </Stack>
         </Card>
-        <Card padded>
+        <Card padded interactive>
           <CardHeader title={t("nav.chat")} />
           <Stack gap={3}>
             {MESSAGES.slice(0, 2).map((m, i) => (

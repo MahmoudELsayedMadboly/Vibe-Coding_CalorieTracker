@@ -112,13 +112,42 @@ export const lightTheme = {
     pill: "999px", // count badges
   },
 
+  // Depth: layered soft shadows (Mahmoud asked for a more 3D feel).
   shadow: {
     none: "none",
-    card: "0 1px 2px rgba(16, 24, 40, 0.05)",
-    raised: "0 4px 12px rgba(16, 24, 40, 0.08)",
-    dialog: "0 12px 32px rgba(16, 24, 40, 0.16)",
-    nav: "0 -1px 0 #E3E6EA",
+    card: "0 1px 2px rgba(16, 24, 40, 0.06), 0 4px 12px rgba(16, 24, 40, 0.06)",
+    cardHover: "0 2px 4px rgba(16, 24, 40, 0.06), 0 12px 24px rgba(16, 24, 40, 0.10)",
+    raised: "0 2px 4px rgba(16, 24, 40, 0.06), 0 12px 24px rgba(16, 24, 40, 0.10)",
+    dialog: "0 8px 16px rgba(16, 24, 40, 0.10), 0 24px 48px rgba(16, 24, 40, 0.18)",
+    nav: "0 -1px 0 #E3E6EA, 0 -6px 16px rgba(16, 24, 40, 0.06)",
+    sidebar: "1px 0 0 #E3E6EA, 6px 0 24px rgba(16, 24, 40, 0.04)",
+    button: "0 1px 2px rgba(16, 24, 40, 0.14), 0 3px 8px rgba(30, 107, 82, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.20)",
+    buttonHover: "0 2px 4px rgba(16, 24, 40, 0.14), 0 6px 14px rgba(30, 107, 82, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.20)",
+    control: "0 1px 2px rgba(16, 24, 40, 0.06), inset 0 -1px 0 rgba(16, 24, 40, 0.05)",
+    pressed: "inset 0 2px 4px rgba(16, 24, 40, 0.20)",
+    inset: "inset 0 1px 2px rgba(16, 24, 40, 0.08)",
+    tile: "inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 2px 6px rgba(16, 24, 40, 0.10)",
+    navActive: "inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 1px 3px rgba(30, 107, 82, 0.18)",
+    chip: "inset 0 0 0 1px rgba(16, 24, 40, 0.06)",
+    progressFill: "inset 0 1px 0 rgba(255, 255, 255, 0.3)",
+    focus: "0 0 0 3px #E7F1ED",
   },
+
+  gradient: {
+    accent: "linear-gradient(180deg, #26805F 0%, #1A5E48 100%)",
+    accentHover: "linear-gradient(180deg, #227456 0%, #154F3C 100%)",
+    surface: "linear-gradient(180deg, #FFFFFF 0%, #FAFBFC 100%)",
+    control: "linear-gradient(180deg, #FFFFFF 0%, #F6F7F9 100%)",
+    navActive: "linear-gradient(180deg, #EEF6F2 0%, #DDEDE6 100%)",
+    tileAccent: "linear-gradient(145deg, #F1F8F5 0%, #D4E8DF 100%)",
+    tileSaffron: "linear-gradient(145deg, #FFF8EA 0%, #F8E2B8 100%)",
+    tileOrange: "linear-gradient(145deg, #FEF3EE 0%, #F6D5C6 100%)",
+    tileNeutral: "linear-gradient(145deg, #F7F8FA 0%, #E1E5EA 100%)",
+    progress: "linear-gradient(180deg, #2E8E6D 0%, #1E6B52 100%)",
+    progressOver: "linear-gradient(180deg, #E5483C 0%, #B42318 100%)",
+  },
+
+  elevation: { lift: "-1px", liftHover: "-2px" },
 
   size: {
     control: "44px", // minimum height of every button / input (a11y)

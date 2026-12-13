@@ -5,7 +5,7 @@ import "./ui.css";
 
 export { Button, IconButton } from "./Button";
 export { Field, TextInput, Select, Textarea, Checkbox } from "./Field";
-export { Card, CardHeader, StatCard, ValuePill } from "./Card";
+export { Card, CardHeader, StatCard, ValuePill, ProgressBar } from "./Card";
 export { StatusChip, CountBadge } from "./StatusChip";
 export { Table } from "./Table";
 export { Tabs } from "./Tabs";

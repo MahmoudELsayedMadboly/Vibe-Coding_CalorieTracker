@@ -12,7 +12,7 @@ function cssName(group, key) {
   return `${PREFIX}-${group}-${String(key).replace(/[A-Z]/g, (m) => "-" + m.toLowerCase())}`;
 }
 
-const GROUPS = ["color", "font", "fontSize", "fontWeight", "lineHeight", "space", "radius", "shadow", "size", "borderWidth", "motion", "z"];
+const GROUPS = ["color", "font", "fontSize", "fontWeight", "lineHeight", "space", "radius", "shadow", "size", "borderWidth", "gradient", "elevation", "motion", "z"];
 
 function groupName(group) {
   return group.replace(/[A-Z]/g, (m) => "-" + m.toLowerCase());

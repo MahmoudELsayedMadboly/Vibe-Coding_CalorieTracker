@@ -1,8 +1,9 @@
 import { cx } from "./cx";
 
-export function Card({ as: Tag = "section", padded = false, className, children, ...rest }) {
+// interactive: lifts on hover (use for clickable cards).
+export function Card({ as: Tag = "section", padded = false, interactive = false, className, children, ...rest }) {
   return (
-    <Tag className={cx("ct-card", padded && "ct-card--padded", className)} {...rest}>
+    <Tag className={cx("ct-card", padded && "ct-card--padded", interactive && "ct-card--interactive", className)} {...rest}>
       {children}
     </Tag>
   );
@@ -46,5 +47,15 @@ export function ValuePill({ value, unit }) {
       <span>{value}</span>
       {unit ? <span className="ct-text-muted">{unit}</span> : null}
     </span>
+  );
+}
+
+// Horizontal progress bar with depth. Turns red when value is over max.
+export function ProgressBar({ value, max, label }) {
+  const pct = max > 0 ? Math.min(100, Math.round((value / max) * 100)) : 0;
+  return (
+    <div className={cx("ct-progress", value > max && "ct-progress--over")} role="progressbar" aria-label={label} aria-valuenow={value} aria-valuemin={0} aria-valuemax={max}>
+      <span style={{ width: `${pct}%` }} />
+    </div>
   );
 }

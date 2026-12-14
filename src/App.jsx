@@ -1,11 +1,14 @@
 import { useState, useEffect, useMemo, useRef } from "react";
-import { Plus, Trash2, Check, AlertTriangle, TrendingDown, Save, Home, Users, ClipboardList, Bell, Settings, MessageSquare, Pencil, X, Send, User, StickyNote, Clock, Search, Coffee, Dumbbell, Utensils, Zap, Moon, Apple, ChevronLeft, ChevronRight, Camera, Paperclip, FileText, Image as ImageIcon, ShieldCheck, LogOut, SlidersHorizontal, UtensilsCrossed, History as HistoryIcon, ContactRound } from "lucide-react";
+import { Plus, Trash2, Check, AlertTriangle, TrendingDown, Save, Home, Users, ClipboardList, Bell, Settings, MessageSquare, Pencil, X, Send, User, StickyNote, Clock, Search, Coffee, Dumbbell, Utensils, Zap, Moon, Apple, ChevronLeft, ChevronRight, Camera, Paperclip, FileText, Image as ImageIcon, ShieldCheck, LogOut } from "lucide-react";
 import { supabase } from "./supabaseClient";
 import { LoginScreen } from "./screens/auth/LoginScreen";
 import { PasswordGateScreen } from "./screens/auth/PasswordGateScreen";
 import { AuthStatusScreen } from "./screens/auth/AuthLayout";
 import AdminConsole from "./admin/AdminConsole";
-import { AppShell, Chat3dIcon } from "./ui";
+import {
+  AppShell, Chat3dIcon, Notes3dIcon, Home3dIcon, Users3dIcon, User3dIcon, Clipboard3dIcon, Settings3dIcon, Bell3dIcon,
+  Shield3dIcon, ProfileCard3dIcon, Sliders3dIcon, Meal3dIcon, History3dIcon,
+} from "./ui";
 import { FeedbackBox } from "./screens/shell/FeedbackBox";
 import { ReminderPopups } from "./screens/shell/ReminderPopups";
 import { t, useLanguage, setLanguage, getLanguage, intlLocale, mirrorInRTL, readStoredLanguage } from "./i18n";
@@ -6632,36 +6635,36 @@ export default function CalorieTrackerApp() {
   const shellNavItems =
     roleId === 2
       ? [
-          { id: "home", label: t("nav.home"), icon: Home },
-          { id: "clients", label: t("nav.clients"), icon: Users },
-          { id: "plans", label: t("nav.plans"), icon: ClipboardList },
-          { id: "administration", label: t("nav.administration"), icon: Settings },
+          { id: "home", label: t("nav.home"), icon: Home3dIcon },
+          { id: "clients", label: t("nav.clients"), icon: Users3dIcon },
+          { id: "plans", label: t("nav.plans"), icon: Clipboard3dIcon },
+          { id: "administration", label: t("nav.administration"), icon: Settings3dIcon },
           { id: "chat", label: t("nav.chat"), icon: Chat3dIcon, badge: chatUnreadTotal },
-          { id: "notifications", label: t("nav.notifications"), icon: Bell },
-          { id: "notes", label: t("nav.notes"), icon: StickyNote },
-          { id: "account", label: t("nav.account"), icon: User },
+          { id: "notifications", label: t("nav.notifications"), icon: Bell3dIcon },
+          { id: "notes", label: t("nav.notes"), icon: Notes3dIcon },
+          { id: "account", label: t("nav.account"), icon: User3dIcon },
         ]
       : roleId === 1
       ? [
-          { id: "admin", label: t("nav.admin"), icon: ShieldCheck },
-          { id: "account", label: t("nav.account"), icon: User },
+          { id: "admin", label: t("nav.admin"), icon: Shield3dIcon },
+          { id: "account", label: t("nav.account"), icon: User3dIcon },
         ]
       : roleId === 4
       ? [
-          { id: "home", label: t("nav.home"), icon: Home },
-          { id: "users", label: t("nav.users"), icon: Users },
-          { id: "clients", label: t("nav.clients"), icon: ClipboardList },
+          { id: "home", label: t("nav.home"), icon: Home3dIcon },
+          { id: "users", label: t("nav.users"), icon: Users3dIcon },
+          { id: "clients", label: t("nav.clients"), icon: Clipboard3dIcon },
           { id: "chat", label: t("nav.chat"), icon: Chat3dIcon, badge: chatUnreadTotal },
-          { id: "notes", label: t("nav.notes"), icon: StickyNote },
-          { id: "account", label: t("nav.account"), icon: User },
+          { id: "notes", label: t("nav.notes"), icon: Notes3dIcon },
+          { id: "account", label: t("nav.account"), icon: User3dIcon },
         ]
       : [
-          { id: "setup", label: isManagedClient ? t("nav.profile") : t("nav.configuration"), icon: isManagedClient ? ContactRound : SlidersHorizontal },
-          { id: "log", label: t("nav.log"), icon: UtensilsCrossed },
-          { id: "history", label: t("nav.history"), icon: HistoryIcon },
+          { id: "setup", label: isManagedClient ? t("nav.profile") : t("nav.configuration"), icon: isManagedClient ? ProfileCard3dIcon : Sliders3dIcon },
+          { id: "log", label: t("nav.log"), icon: Meal3dIcon },
+          { id: "history", label: t("nav.history"), icon: History3dIcon },
           ...(roleId === 3 ? [{ id: "chat", label: t("nav.chat"), icon: Chat3dIcon, badge: chatUnreadTotal }] : []),
-          ...(isManagedClient ? [{ id: "notifications", label: t("nav.notifications"), icon: Bell }] : []),
-          { id: "account", label: t("nav.account"), icon: User },
+          ...(isManagedClient ? [{ id: "notifications", label: t("nav.notifications"), icon: Bell3dIcon }] : []),
+          { id: "account", label: t("nav.account"), icon: User3dIcon },
         ];
 
   const shellTitle = {

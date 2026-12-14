@@ -12,6 +12,8 @@ import { ReminderPopups } from "../../screens/shell/ReminderPopups";
 import {
   AppShell, Button, IconButton, Card, CardHeader, StatCard, ValuePill, ProgressBar, StatusChip, Table, Tabs, Dialog,
   Field, TextInput, Select, Textarea, Checkbox, Stack, Row, Grid, Chat3dIcon, Chat3dTileIcon,
+  Home3dIcon, Meal3dIcon, Users3dIcon, ProfileCard3dIcon, Settings3dIcon, Notes3dIcon, Bell3dIcon, User3dIcon,
+  Clipboard3dIcon, Shield3dIcon, Sliders3dIcon, History3dIcon,
 } from "..";
 
 // Design preview only: sample data, no Supabase, no saving. All labels come
@@ -264,9 +266,27 @@ function Profile() {
   );
 }
 
+const menuIcons = () => [
+  [Home3dIcon, t("nav.home")], [Users3dIcon, t("nav.clients")], [Clipboard3dIcon, t("nav.plans")], [Settings3dIcon, t("nav.administration")],
+  [Chat3dIcon, t("nav.chat")], [Bell3dIcon, t("nav.notifications")], [Notes3dIcon, t("nav.notes")], [User3dIcon, t("nav.account")],
+  [Shield3dIcon, t("nav.admin")], [ProfileCard3dIcon, t("nav.profile")], [Sliders3dIcon, t("nav.configuration")], [Meal3dIcon, t("nav.log")],
+  [History3dIcon, t("nav.history")],
+];
+
 function Components() {
   return (
     <Grid>
+      <Card padded className="ct-span-all">
+        <CardHeader title={t("app.title")} />
+        <Row style={{ gap: "var(--ct-space-6)" }}>
+          {menuIcons().map(([Icon, label]) => (
+            <Stack key={label} gap={2} style={{ alignItems: "center", width: "var(--ct-size-sidebar)", maxWidth: "calc(var(--ct-size-control) * 2.5)" }}>
+              <Icon size="tile" />
+              <span className="ct-hint">{label}</span>
+            </Stack>
+          ))}
+        </Row>
+      </Card>
       <Card padded>
         <CardHeader title={t("common.save")} />
         <Stack gap={3}>
@@ -355,12 +375,12 @@ export default function Preview() {
   if (auth.stage === "loading") return <AuthStatusScreen message={t("app.loadingData")} />;
   if (auth.stage === "gate") return <PasswordGateScreen {...auth.gate} />;
   const nav = [
-    { id: "home", label: t("nav.home"), icon: Home },
-    { id: "log", label: t("nav.log"), icon: UtensilsCrossed },
-    { id: "clients", label: t("nav.clients"), icon: Users },
+    { id: "home", label: t("nav.home"), icon: Home3dIcon },
+    { id: "log", label: t("nav.log"), icon: Meal3dIcon },
+    { id: "clients", label: t("nav.clients"), icon: Users3dIcon },
     { id: "chat", label: t("nav.chat"), icon: Chat3dIcon, badge: 3 },
-    { id: "profile", label: t("nav.profile"), icon: User },
-    { id: "administration", label: t("nav.administration"), icon: Settings },
+    { id: "profile", label: t("nav.profile"), icon: ProfileCard3dIcon },
+    { id: "administration", label: t("nav.administration"), icon: Settings3dIcon },
   ];
   const screens = { home: <CoachHome go={setView} />, log: <DailyLog />, clients: <Clients />, chat: <Chat />, profile: <Profile />, administration: <Components /> };
   return (

@@ -31,6 +31,9 @@ export function AuthLayout({ children }) {
     <div className="ct-root ct-auth" data-layout={layout}>
       {split ? (
         <aside className="ct-auth-art">
+          {/* Blurred copy fills any spare space so the real picture can be
+              shown whole (no cropping) at any screen shape. */}
+          <HeroImage className="ct-auth-art-fill" sizes="55vw" />
           <HeroImage className="ct-auth-art-img" sizes="55vw" />
         </aside>
       ) : null}

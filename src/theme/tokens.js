@@ -148,7 +148,7 @@ export const lightTheme = {
     progressOver: "linear-gradient(180deg, #E5483C 0%, #B42318 100%)",
   },
 
-  elevation: { lift: "-1px", liftHover: "-2px", artHover: "brightness(1.03) saturate(1.05)", artDisabled: "0.6" },
+  elevation: { lift: "-1px", liftHover: "-2px", artHover: "brightness(1.03) saturate(1.05)", artDisabled: "0.6", artFill: "blur(24px) saturate(1.1) brightness(1.02)" },
 
   size: {
     control: "44px", // minimum height of every button / input (a11y)
@@ -163,6 +163,7 @@ export const lightTheme = {
     bottomBar: "64px",
     contentMax: "1440px",
     dialog: "520px",
+    artButton: "224px", // artwork Log in button: ~50px tall at its 4.5:1 shape
   },
 
   borderWidth: { thin: "1px", thick: "2px" },

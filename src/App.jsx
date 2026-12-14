@@ -1,10 +1,13 @@
 import { useState, useEffect, useMemo, useRef } from "react";
-import { Plus, Trash2, Check, AlertTriangle, TrendingDown, Save, Home, Users, ClipboardList, Bell, Settings, MessageSquare, Pencil, X, Send, User, StickyNote, Clock, Search, Coffee, Dumbbell, Utensils, Zap, Moon, Apple, ChevronLeft, ChevronRight, Camera, Paperclip, FileText, Image as ImageIcon, ShieldCheck } from "lucide-react";
+import { Plus, Trash2, Check, AlertTriangle, TrendingDown, Save, Home, Users, ClipboardList, Bell, Settings, MessageSquare, Pencil, X, Send, User, StickyNote, Clock, Search, Coffee, Dumbbell, Utensils, Zap, Moon, Apple, ChevronLeft, ChevronRight, Camera, Paperclip, FileText, Image as ImageIcon, ShieldCheck, LogOut, SlidersHorizontal, UtensilsCrossed, History as HistoryIcon, ContactRound } from "lucide-react";
 import { supabase } from "./supabaseClient";
 import { LoginScreen } from "./screens/auth/LoginScreen";
 import { PasswordGateScreen } from "./screens/auth/PasswordGateScreen";
 import { AuthStatusScreen } from "./screens/auth/AuthLayout";
 import AdminConsole from "./admin/AdminConsole";
+import { AppShell, Chat3dIcon } from "./ui";
+import { FeedbackBox } from "./screens/shell/FeedbackBox";
+import { ReminderPopups } from "./screens/shell/ReminderPopups";
 import { t, useLanguage, setLanguage, getLanguage, intlLocale, mirrorInRTL, readStoredLanguage } from "./i18n";
 
 const INK = "#1B2430";
@@ -6625,121 +6628,87 @@ export default function CalorieTrackerApp() {
     );
   }
 
+  // Menu per role: same entries, labels, order and conditions as before.
+  const shellNavItems =
+    roleId === 2
+      ? [
+          { id: "home", label: t("nav.home"), icon: Home },
+          { id: "clients", label: t("nav.clients"), icon: Users },
+          { id: "plans", label: t("nav.plans"), icon: ClipboardList },
+          { id: "administration", label: t("nav.administration"), icon: Settings },
+          { id: "chat", label: t("nav.chat"), icon: Chat3dIcon, badge: chatUnreadTotal },
+          { id: "notifications", label: t("nav.notifications"), icon: Bell },
+          { id: "notes", label: t("nav.notes"), icon: StickyNote },
+          { id: "account", label: t("nav.account"), icon: User },
+        ]
+      : roleId === 1
+      ? [
+          { id: "admin", label: t("nav.admin"), icon: ShieldCheck },
+          { id: "account", label: t("nav.account"), icon: User },
+        ]
+      : roleId === 4
+      ? [
+          { id: "home", label: t("nav.home"), icon: Home },
+          { id: "users", label: t("nav.users"), icon: Users },
+          { id: "clients", label: t("nav.clients"), icon: ClipboardList },
+          { id: "chat", label: t("nav.chat"), icon: Chat3dIcon, badge: chatUnreadTotal },
+          { id: "notes", label: t("nav.notes"), icon: StickyNote },
+          { id: "account", label: t("nav.account"), icon: User },
+        ]
+      : [
+          { id: "setup", label: isManagedClient ? t("nav.profile") : t("nav.configuration"), icon: isManagedClient ? ContactRound : SlidersHorizontal },
+          { id: "log", label: t("nav.log"), icon: UtensilsCrossed },
+          { id: "history", label: t("nav.history"), icon: HistoryIcon },
+          ...(roleId === 3 ? [{ id: "chat", label: t("nav.chat"), icon: Chat3dIcon, badge: chatUnreadTotal }] : []),
+          ...(isManagedClient ? [{ id: "notifications", label: t("nav.notifications"), icon: Bell }] : []),
+          { id: "account", label: t("nav.account"), icon: User },
+        ];
+
+  const shellTitle = {
+    setup: isManagedClient ? t("nav.profile") : t("nav.configuration"),
+    log: t("nav.log"),
+    history: t("nav.history"),
+    home: t("nav.home"),
+    users: t("nav.users"),
+    clients: t("nav.clients"),
+    plans: t("nav.plans"),
+    administration: t("nav.administration"),
+    chat: t("nav.chat"),
+    notifications: t("nav.notifications"),
+    notes: t("nav.notes"),
+    account: t("nav.account"),
+    admin: t("nav.admin"),
+    "client-detail": t("nav.clientDetail"),
+    "coach-detail": t("nav.coachDetail"),
+    "client-meal-log": t("nav.mealLog"),
+    "client-checkin-history": t("nav.checkinHistory"),
+  }[view];
+
   return (
-    <div style={{ fontFamily: "'Inter', sans-serif", background: PAPER, color: INK, padding: "2rem", maxWidth: 960, margin: "0 auto" }}>
+    <AppShell
+      appName={t("app.title")}
+      eyebrow={t("app.eyebrow")}
+      title={shellTitle}
+      navItems={shellNavItems}
+      currentId={view}
+      onNavigate={setView}
+      navLabel={t("app.title")}
+      actions={<span className="ct-status-text">{saving ? t("app.savingStatus") : t("app.savedStatus")}</span>}
+      footerItem={{ label: t("app.logOut"), icon: LogOut, onSelect: handleLogout }}
+    >
       <link rel="preconnect" href="https://fonts.googleapis.com" />
       <link
         href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
         rel="stylesheet"
       />
 
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", borderBottom: `1px solid ${GRID}`, paddingBottom: 16, marginBottom: 20 }}>
-        <div>
-          <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, color: TEAL, letterSpacing: 1.5, textTransform: "uppercase", marginBottom: 6 }}>
-            {t("app.eyebrow")}
-          </div>
-          <h1 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 24, fontWeight: 700, margin: 0 }}>
-            {view === "setup" && (isManagedClient ? t("nav.profile") : t("nav.configuration"))}
-            {view === "log" && t("nav.log")}
-            {view === "history" && t("nav.history")}
-            {view === "home" && t("nav.home")}
-            {view === "users" && t("nav.users")}
-            {view === "clients" && t("nav.clients")}
-            {view === "plans" && t("nav.plans")}
-            {view === "administration" && t("nav.administration")}
-            {view === "chat" && t("nav.chat")}
-            {view === "notifications" && t("nav.notifications")}
-            {view === "notes" && t("nav.notes")}
-            {view === "account" && t("nav.account")}
-            {view === "admin" && t("nav.admin")}
-            {view === "client-detail" && t("nav.clientDetail")}
-            {view === "coach-detail" && t("nav.coachDetail")}
-            {view === "client-meal-log" && t("nav.mealLog")}
-            {view === "client-checkin-history" && t("nav.checkinHistory")}
-          </h1>
-        </div>
-        <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-          <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, color: INK_SOFT }}>
-            {saving ? t("app.savingStatus") : t("app.savedStatus")}
-          </span>
-          <button onClick={handleLogout} style={{ ...secondaryButtonStyle, fontSize: 11, padding: "5px 10px" }}>
-            {t("app.logOut")}
-          </button>
-        </div>
-      </div>
-
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 16, padding: "10px 14px", background: PANEL, border: `1px solid ${GRID}`, borderRadius: 6, marginBottom: 20 }}>
-        <div style={{ flex: "1 1 240px", minWidth: 200 }}>
-          <label style={labelStyle}>{t("feedback.ideaLabel")}</label>
-          <div style={{ display: "flex", gap: 6 }}>
-            <input
-              type="text"
-              placeholder={t("feedback.ideaPlaceholder")}
-              value={ideaText}
-              onChange={(e) => setIdeaText(e.target.value)}
-              style={{ ...smallInputStyle, flex: 1 }}
-            />
-            <button onClick={() => submitFeedback("idea")} style={{ ...secondaryButtonStyle, fontSize: 11, padding: "7px 10px" }}>
-              {t("common.send")}
-            </button>
-          </div>
-          {ideaFlash && <div style={{ marginTop: 4, fontSize: 11, color: GREEN }}>{t("feedback.thanks")}</div>}
-          {ideaError && <div style={{ marginTop: 4, fontSize: 11, color: RED }}>{ideaError}</div>}
-        </div>
-        <div style={{ flex: "1 1 240px", minWidth: 200 }}>
-          <label style={labelStyle}>{t("feedback.bugLabel")}</label>
-          <div style={{ display: "flex", gap: 6 }}>
-            <input
-              type="text"
-              placeholder={t("feedback.bugPlaceholder")}
-              value={bugText}
-              onChange={(e) => setBugText(e.target.value)}
-              style={{ ...smallInputStyle, flex: 1 }}
-            />
-            <button onClick={() => submitFeedback("bug")} style={{ ...secondaryButtonStyle, fontSize: 11, padding: "7px 10px" }}>
-              {t("common.send")}
-            </button>
-          </div>
-          {bugFlash && <div style={{ marginTop: 4, fontSize: 11, color: GREEN }}>{t("feedback.thanks")}</div>}
-          {bugError && <div style={{ marginTop: 4, fontSize: 11, color: RED }}>{bugError}</div>}
-        </div>
-      </div>
+      <FeedbackBox
+        idea={{ value: ideaText, onChange: setIdeaText, onSend: () => submitFeedback("idea"), flash: ideaFlash, error: ideaError }}
+        bug={{ value: bugText, onChange: setBugText, onSend: () => submitFeedback("bug"), flash: bugFlash, error: bugError }}
+      />
 
       {roleId !== 1 && roleId !== 2 && roleId !== 4 && (
       <>
-      <div style={{ display: "flex", gap: 4, marginBottom: 20 }}>
-        {[
-          { id: "setup", label: isManagedClient ? t("nav.profile") : t("nav.configuration") },
-          { id: "log", label: t("nav.log") },
-          { id: "history", label: t("nav.history") },
-          ...(roleId === 3 ? [{ id: "chat", label: t("nav.chat") }] : []),
-          ...(isManagedClient ? [{ id: "notifications", label: t("nav.notifications") }] : []),
-          { id: "account", label: t("nav.account") },
-        ].map((t) => (
-          <button
-            key={t.id}
-            onClick={() => setView(t.id)}
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: 6,
-              padding: "8px 16px",
-              borderRadius: 4,
-              border: `1px solid ${view === t.id ? TEAL : GRID}`,
-              background: view === t.id ? TEAL_SOFT : PANEL,
-              color: view === t.id ? TEAL : INK_SOFT,
-              fontFamily: "'Space Grotesk', sans-serif",
-              fontSize: 13,
-              fontWeight: 600,
-              cursor: "pointer",
-            }}
-          >
-            {t.label}
-            {t.id === "chat" && chatUnreadTotal > 0 && <UnreadBadge count={chatUnreadTotal} />}
-          </button>
-        ))}
-      </div>
-
       {view === "setup" && (
         <div>
           <div style={{ display: "flex", gap: 4, marginBottom: 20, borderBottom: `1px solid ${GRID}`, paddingBottom: 12 }}>
@@ -8139,23 +8108,8 @@ export default function CalorieTrackerApp() {
       )}
 
       {roleId === 2 && (
-        <div style={{ display: "flex", gap: 24, alignItems: "flex-start" }}>
-          <SidebarNav
-            items={[
-              { id: "home", label: t("nav.home"), icon: Home },
-              { id: "clients", label: t("nav.clients"), icon: Users },
-              { id: "plans", label: t("nav.plans"), icon: ClipboardList },
-              { id: "administration", label: t("nav.administration"), icon: Settings },
-              { id: "chat", label: t("nav.chat"), icon: MessageSquare, badge: chatUnreadTotal },
-              { id: "notifications", label: t("nav.notifications"), icon: Bell },
-              { id: "notes", label: t("nav.notes"), icon: StickyNote },
-              { id: "account", label: t("nav.account"), icon: User },
-            ]}
-            view={view}
-            onSelect={setView}
-          />
-
-          <div style={{ flex: 1, minWidth: 0 }}>
+        <div>
+          <div>
             {view === "home" && (
               <div>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
@@ -10062,17 +10016,8 @@ export default function CalorieTrackerApp() {
       )}
 
       {roleId === 1 && (
-        <div style={{ display: "flex", gap: 24, alignItems: "flex-start" }}>
-          <SidebarNav
-            items={[
-              { id: "admin", label: t("nav.admin"), icon: ShieldCheck },
-              { id: "account", label: t("nav.account"), icon: User },
-            ]}
-            view={view}
-            onSelect={setView}
-          />
-
-          <div style={{ flex: 1, minWidth: 0 }}>
+        <div>
+          <div>
             {view === "admin" && (
               <AdminConsole
                 ui={{
@@ -10094,21 +10039,8 @@ export default function CalorieTrackerApp() {
       )}
 
       {roleId === 4 && (
-        <div style={{ display: "flex", gap: 24, alignItems: "flex-start" }}>
-          <SidebarNav
-            items={[
-              { id: "home", label: t("nav.home"), icon: Home },
-              { id: "users", label: t("nav.users"), icon: Users },
-              { id: "clients", label: t("nav.clients"), icon: ClipboardList },
-              { id: "chat", label: t("nav.chat"), icon: MessageSquare, badge: chatUnreadTotal },
-              { id: "notes", label: t("nav.notes"), icon: StickyNote },
-              { id: "account", label: t("nav.account"), icon: User },
-            ]}
-            view={view}
-            onSelect={setView}
-          />
-
-          <div style={{ flex: 1, minWidth: 0 }}>
+        <div>
+          <div>
             {view === "home" && (
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 16 }}>
                 <HomeCard title="Your coaches" accent={TEAL} state={ownerCoaches}>
@@ -10518,7 +10450,7 @@ export default function CalorieTrackerApp() {
           onDueDismissed={markReminderDismissedLocally}
         />
       )}
-    </div>
+    </AppShell>
   );
 }
 
@@ -10679,75 +10611,23 @@ function NoteReminderAlerts({ userId, muted, refreshKey, onDueDismissed }) {
       });
   }
 
-  if (popups.length === 0) return null;
-
   return (
-    <div
-      role="region"
-      aria-label={t("reminders.region")}
-      aria-live="assertive"
-      style={{
-        position: "fixed",
-        insetInlineEnd: 16,
-        bottom: 16,
-        zIndex: 1100,
-        width: "min(360px, calc(100vw - 32px))",
-        maxHeight: "calc(100vh - 32px)",
-        overflowY: "auto",
-        display: "flex",
-        flexDirection: "column",
-        gap: 8,
-      }}
-    >
-      {popups.length > 1 && (
-        <button onClick={() => popups.forEach(close)} style={{ ...secondaryButtonStyle, alignSelf: "flex-end", background: PANEL }}>
-          {t("reminders.closeAll", { count: popups.length })}
-        </button>
-      )}
-      {popups.map((popup) => {
+    <ReminderPopups
+      popups={popups.map((popup) => {
         const due = popup.kind === "due";
         const at = new Date(popup.reminderAt);
         const time = at.toLocaleTimeString(intlLocale(), { hour: "numeric", minute: "2-digit" });
         const late = due && Date.now() - at.getTime() > 5 * 60 * 1000;
-        return (
-          <div
-            key={popup.key}
-            role="alert"
-            style={{
-              ...panelStyle,
-              padding: "0.9rem 1rem",
-              borderInlineStart: `3px solid ${due ? RED : AMBER}`,
-              boxShadow: "0 6px 24px rgba(27, 36, 48, 0.18)",
-              display: "flex",
-              alignItems: "flex-start",
-              gap: 10,
-            }}
-          >
-            <Bell size={16} color={due ? RED : AMBER} style={{ flexShrink: 0, marginTop: 2 }} />
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, color: due ? RED : AMBER, marginBottom: 4 }}>
-                {due
-                  ? late
-                    ? t("reminders.wasDue", { when: formatNoteTimestamp(popup.reminderAt) })
-                    : t("reminders.dueNow", { time })
-                  : t("reminders.inOneHour", { time })}
-              </div>
-              <div dir="auto" style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 14, fontWeight: 600, color: INK, overflowWrap: "anywhere" }}>
-                {popup.title}
-              </div>
-            </div>
-            <button
-              onClick={() => close(popup)}
-              aria-label={t("reminders.closeFor", { title: popup.title })}
-              title={t("common.close")}
-              style={{ ...iconButtonStyle, border: `1px solid ${GRID}`, borderRadius: 4, padding: 4, color: INK_SOFT }}
-            >
-              <X size={14} />
-            </button>
-          </div>
-        );
+        const whenText = due
+          ? late
+            ? t("reminders.wasDue", { when: formatNoteTimestamp(popup.reminderAt) })
+            : t("reminders.dueNow", { time })
+          : t("reminders.inOneHour", { time });
+        return { ...popup, whenText };
       })}
-    </div>
+      onClose={close}
+      onCloseAll={() => popups.forEach(close)}
+    />
   );
 }
 
@@ -10838,40 +10718,6 @@ function showSystemReminderNotification(popups) {
   } else {
     fallback();
   }
-}
-
-// Left-hand nav used by the coach and owner layouts. An item's optional
-// `badge` is an unread count shown next to its label.
-function SidebarNav({ items, view, onSelect }) {
-  return (
-    <div style={{ width: 200, flexShrink: 0, display: "flex", flexDirection: "column", gap: 4 }}>
-      {items.map((t) => (
-        <button
-          key={t.id}
-          onClick={() => onSelect(t.id)}
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 8,
-            padding: "9px 12px",
-            borderRadius: 4,
-            border: `1px solid ${view === t.id ? TEAL : GRID}`,
-            background: view === t.id ? TEAL_SOFT : PANEL,
-            color: view === t.id ? TEAL : INK_SOFT,
-            fontFamily: "'Space Grotesk', sans-serif",
-            fontSize: 13,
-            fontWeight: 600,
-            cursor: "pointer",
-            textAlign: "start",
-          }}
-        >
-          <t.icon size={16} />
-          {t.label}
-          {t.badge > 0 && <UnreadBadge count={t.badge} />}
-        </button>
-      ))}
-    </div>
-  );
 }
 
 // Previous / "Page X of Y" / Next row under a paged grid (coach's Clients,

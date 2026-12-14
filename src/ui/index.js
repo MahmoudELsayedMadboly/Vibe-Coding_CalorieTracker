@@ -1,5 +1,5 @@
 // Shared Nutrigo UI components. Importing this applies the theme (CSS
-// variables + Poppins) and the component styles.
+// variables + Inter) and the component styles.
 import "../theme/theme";
 import "./ui.css";
 

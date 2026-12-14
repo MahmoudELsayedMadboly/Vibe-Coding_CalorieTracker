@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { cx } from "./cx";
 import { CountBadge } from "./StatusChip";
+import { IconButton } from "./Button";
 import { useLayout, LAYOUTS } from "./useLayout";
 
 // Logo: the two-bowl Nutrigo mark + the app name.
@@ -83,9 +84,11 @@ export function BottomTabBar({ items, currentId, onNavigate, label }) {
 // Props are all existing app data: nav items [{ id, label, icon, badge }],
 // the current view id, the onNavigate handler, title and top-bar actions.
 // footerItem ({ label, icon, onSelect }, e.g. Log out) sits at the bottom of
-// the sidebar and the rail.
+// the sidebar and the rail; on phones (no sidebar) it is an icon button at
+// the end of the top bar. eyebrow is a small caps line above the title.
 export function AppShell({
   appName,
+  eyebrow,
   navItems,
   currentId,
   onNavigate,
@@ -121,6 +124,14 @@ export function AppShell({
     </aside>
   );
 
+  const isPhone = layout === LAYOUTS.phonePortrait || layout === LAYOUTS.phoneLandscape;
+  const heading = (
+    <div className="ct-topbar-heading">
+      {eyebrow ? <div className="ct-eyebrow">{eyebrow}</div> : null}
+      <h1 className="ct-topbar-title">{title}</h1>
+    </div>
+  );
+
   const topBar = (
     <header className="ct-topbar">
       {layout === LAYOUTS.phonePortrait || layout === LAYOUTS.phoneLandscape ? <Brand name={appName} showName={false} /> : null}
@@ -131,9 +142,14 @@ export function AppShell({
           ))}
         </nav>
       ) : (
-        <h1 className="ct-topbar-title">{title}</h1>
+        heading
       )}
-      {actions ? <div className="ct-topbar-actions">{actions}</div> : null}
+      {actions || (isPhone && footerItem) ? (
+        <div className="ct-topbar-actions">
+          {actions}
+          {isPhone && footerItem ? <IconButton icon={footerItem.icon} label={footerItem.label} variant="ghost" onClick={() => footerItem.onSelect()} /> : null}
+        </div>
+      ) : null}
     </header>
   );
 
@@ -175,9 +191,12 @@ export function AppShell({
         )}
         <main className="ct-content">
           {layout === LAYOUTS.phoneLandscape && title ? (
-            <h1 className="ct-title" style={{ marginBottom: "var(--ct-space-4)", fontSize: "var(--ct-font-size-xl)" }}>
-              {title}
-            </h1>
+            <div style={{ marginBottom: "var(--ct-space-4)" }}>
+              {eyebrow ? <div className="ct-eyebrow">{eyebrow}</div> : null}
+              <h1 className="ct-title" style={{ fontSize: "var(--ct-font-size-xl)" }}>
+                {title}
+              </h1>
+            </div>
           ) : null}
           {children}
         </main>

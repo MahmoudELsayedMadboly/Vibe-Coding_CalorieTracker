@@ -7,6 +7,8 @@ import { t, useLanguage } from "../../i18n";
 import { LoginScreen } from "../../screens/auth/LoginScreen";
 import { PasswordGateScreen } from "../../screens/auth/PasswordGateScreen";
 import { AuthStatusScreen } from "../../screens/auth/AuthLayout";
+import { FeedbackBox } from "../../screens/shell/FeedbackBox";
+import { ReminderPopups } from "../../screens/shell/ReminderPopups";
 import {
   AppShell, Button, IconButton, Card, CardHeader, StatCard, ValuePill, ProgressBar, StatusChip, Table, Tabs, Dialog,
   Field, TextInput, Select, Textarea, Checkbox, Stack, Row, Grid, Chat3dIcon, Chat3dTileIcon,
@@ -30,6 +32,8 @@ const MEALS_TODAY = [
   { meal: "snack", food: "Greek yogurt", g: 170, k: 100 },
   { meal: "dinner", food: "Tuna salad", g: 220, k: 260 },
 ];
+
+const NOTE_TITLES = ["Call Sara about her new plan", "Review Omar's check-in photos"];
 
 const MESSAGES = [
   { me: false, text: "Great job hitting your protein yesterday! How did training go?", time: "09:12" },
@@ -340,6 +344,13 @@ export default function Preview() {
   useLanguage();
   const auth = useDemoAuth();
   const [view, setView] = useState("home");
+  const idea = useDemoFeedback(t("feedback.ideaEmpty"));
+  const bug = useDemoFeedback(t("feedback.bugEmpty"));
+  const [popups, setPopups] = useState(() => [
+    { key: "a", kind: "pre", title: NOTE_TITLES[0], whenText: t("reminders.inOneHour", { time: "4:30 PM" }) },
+    { key: "b", kind: "due", title: NOTE_TITLES[1], whenText: t("reminders.dueNow", { time: "3:30 PM" }) },
+  ]);
+  const closePopup = (p) => setPopups((prev) => prev.filter((x) => x.key !== p.key));
   if (auth.stage === "login") return <LoginScreen {...auth.login} />;
   if (auth.stage === "loading") return <AuthStatusScreen message={t("app.loadingData")} />;
   if (auth.stage === "gate") return <PasswordGateScreen {...auth.gate} />;
@@ -355,14 +366,36 @@ export default function Preview() {
   return (
     <AppShell
       appName={t("app.title")}
+      eyebrow={t("app.eyebrow")}
+      navLabel={t("app.title")}
       navItems={nav}
       currentId={view}
       onNavigate={setView}
       title={nav.find((n) => n.id === view)?.label}
-      actions={<><IconButton icon={Bell} label={t("nav.notifications")} dot /><IconButton icon={User} label={t("nav.account")} /></>}
+      actions={<span className="ct-status-text">{t("app.savedStatus")}</span>}
       footerItem={{ label: t("app.logOut"), icon: LogOut, onSelect: auth.logout }}
     >
+      <FeedbackBox idea={idea} bug={bug} />
       {screens[view]}
+      <ReminderPopups popups={popups} onClose={closePopup} onCloseAll={() => setPopups([])} />
     </AppShell>
   );
+}
+
+// Feedback box demo: same checks as the app (empty text -> error), no saving.
+function useDemoFeedback(emptyMessage) {
+  const [value, setValue] = useState("");
+  const [flash, setFlash] = useState(false);
+  const [error, setError] = useState("");
+  return {
+    value,
+    onChange: setValue,
+    flash,
+    error,
+    onSend: () => {
+      setError("");
+      if (!value.trim()) { setError(emptyMessage); return; }
+      setValue(""); setFlash(true); setTimeout(() => setFlash(false), 2500);
+    },
+  };
 }

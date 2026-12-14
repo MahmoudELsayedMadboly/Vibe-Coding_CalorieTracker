@@ -169,7 +169,7 @@ export const lightTheme = {
   borderWidth: { thin: "1px", thick: "2px" },
 
   motion: { fast: "120ms ease", normal: "200ms ease", spin: "800ms linear infinite" },
-  z: { nav: 20, overlay: 40, dialog: 50 },
+  z: { nav: 20, overlay: 40, dialog: 50, toast: 1100 }, // toast stays above the older screens' modals (z-index 1000)
 };
 
 // Breakpoints and layout modes. These are the only numbers that cannot be CSS

@@ -148,7 +148,7 @@ export const lightTheme = {
     progressOver: "linear-gradient(180deg, #E5483C 0%, #B42318 100%)",
   },
 
-  elevation: { lift: "-1px", liftHover: "-2px" },
+  elevation: { lift: "-1px", liftHover: "-2px", artHover: "brightness(1.03) saturate(1.05)", artDisabled: "0.6" },
 
   size: {
     control: "44px", // minimum height of every button / input (a11y)

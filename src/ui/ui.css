@@ -513,8 +513,8 @@ select.ct-input { cursor: pointer; }
   font-weight: var(--ct-font-weight-bold);
   box-shadow: var(--ct-shadow-raised);
 }
-.ct-btn--art:not(:disabled):hover { filter: brightness(1.03) saturate(1.05); box-shadow: var(--ct-shadow-card-hover); }
-.ct-btn--art:disabled { background: var(--ct-btn-art) center / cover no-repeat; color: var(--ct-color-accent-text); opacity: 0.6; box-shadow: none; }
+.ct-btn--art:not(:disabled):hover { filter: var(--ct-elevation-art-hover); box-shadow: var(--ct-shadow-card-hover); }
+.ct-btn--art:disabled { background: var(--ct-btn-art) center / cover no-repeat; color: var(--ct-color-accent-text); opacity: var(--ct-elevation-art-disabled); box-shadow: none; }
 /* Sign-in screens are full-bleed: drop the default page margin only while one of them is shown. */
 body:has(.ct-auth),
 body:has(.ct-auth-status) { margin: 0; }

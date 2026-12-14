@@ -118,7 +118,8 @@
     "clientDetail": "Client details",
     "coachDetail": "Coach details",
     "mealLog": "Meal log",
-    "checkinHistory": "Check-in history"
+    "checkinHistory": "Check-in history",
+    "admin": "Admin console"
   },
   "status": {
     "active": "Active",
@@ -420,5 +421,26 @@
     "barTitle": "{{date}}: {{calories}} kcal",
     "target": "Target",
     "notLogged": "Not logged"
+  },
+  "admin": {
+    "sections": {
+      "owners": "Owners"
+    },
+    "owners": {
+      "title": "Create an owner",
+      "intro": "An owner runs their own coaches and clients. Enter the owner's details. The system creates the login with a random temporary password for you to share, and the owner must change it at the first login.",
+      "name": "Owner's name",
+      "email": "Owner's email",
+      "create": "Create owner",
+      "creating": "Creating…",
+      "roleLabel": "Owner",
+      "errors": {
+        "nameRequired": "Enter the owner's name.",
+        "emailRequired": "Enter a valid email address.",
+        "notPermitted": "Only the system admin can create owners.",
+        "createFailed": "Couldn't create the owner. The email may already be registered.",
+        "generic": "Couldn't create the owner. Please try again."
+      }
+    }
   }
 }

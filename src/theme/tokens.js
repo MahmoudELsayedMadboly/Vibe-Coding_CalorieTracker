@@ -69,7 +69,6 @@ export const lightTheme = {
     overlay: "rgba(11, 18, 32, 0.45)",
     disabledBg: "#EEF0F3",
     disabledText: "#8A93A0",
-    authMuted: "#E3F0EA", // secondary text on the green sign-in panel (>= 6:1)
   },
 
   font: {
@@ -133,7 +132,6 @@ export const lightTheme = {
     chip: "inset 0 0 0 1px rgba(16, 24, 40, 0.06)",
     progressFill: "inset 0 1px 0 rgba(255, 255, 255, 0.3)",
     focus: "0 0 0 3px #E7F1ED",
-    authRings: "0 0 0 48px rgba(255, 255, 255, 0.04), 0 0 0 96px rgba(255, 255, 255, 0.03), 0 0 0 144px rgba(255, 255, 255, 0.02)",
   },
 
   gradient: {
@@ -147,7 +145,6 @@ export const lightTheme = {
     tileOrange: "linear-gradient(145deg, #FEF3EE 0%, #F6D5C6 100%)",
     tileNeutral: "linear-gradient(145deg, #F7F8FA 0%, #E1E5EA 100%)",
     progress: "linear-gradient(180deg, #2E8E6D 0%, #1E6B52 100%)",
-    auth: "radial-gradient(120% 90% at 0% 0%, #23795D 0%, #1A5E48 50%, #123F31 100%)",
     progressOver: "linear-gradient(180deg, #E5483C 0%, #B42318 100%)",
   },
 

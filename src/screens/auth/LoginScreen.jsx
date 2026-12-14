@@ -1,6 +1,15 @@
 import { t } from "../../i18n";
 import { Alert, Button, Field, TextInput } from "../../ui";
 import { AuthLayout } from "./AuthLayout";
+import buttonArt from "../../assets/auth/login-button.webp";
+
+// Mahmoud's fresh-nutrition button artwork (its baked-in "Login" word and
+// icon were removed; the label below is the live t() text).
+const artStyle = {
+  "--ct-btn-art": `url(${buttonArt})`,
+  "--ct-btn-art-ratio": "1592 / 354",
+  marginTop: "var(--ct-space-2)",
+};
 
 // Log in / Create an account. Pure view: all state and handlers stay in
 // App.jsx exactly as before; this only lays them out.
@@ -46,7 +55,7 @@ export function LoginScreen({
         )}
       </Field>
 
-      <Button block onClick={onSubmit} disabled={busy} style={{ marginTop: "var(--ct-space-2)" }}>
+      <Button variant="art" onClick={onSubmit} disabled={busy} style={artStyle}>
         {busy ? t("common.pleaseWait") : signup ? t("auth.signUp") : t("auth.logIn")}
       </Button>
 

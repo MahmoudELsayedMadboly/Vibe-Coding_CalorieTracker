@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo, useRef } from "react";
-import { Plus, Trash2, Check, AlertTriangle, TrendingDown, Save, Home, Users, ClipboardList, Bell, Settings, MessageSquare, Pencil, X, Send, User, StickyNote, Clock, Search, Coffee, Dumbbell, Utensils, Zap, Moon, Apple, ChevronLeft, ChevronRight, Camera, Paperclip, FileText, Image as ImageIcon } from "lucide-react";
+import { Plus, Trash2, Check, AlertTriangle, TrendingDown, Save, Home, Users, ClipboardList, Bell, Settings, MessageSquare, Pencil, X, Send, User, StickyNote, Clock, Search, Coffee, Dumbbell, Utensils, Zap, Moon, Apple, ChevronLeft, ChevronRight, Camera, Paperclip, FileText, Image as ImageIcon, ShieldCheck } from "lucide-react";
 import { supabase } from "./supabaseClient";
+import AdminConsole from "./admin/AdminConsole";
 import { t, useLanguage, setLanguage, getLanguage, intlLocale, mirrorInRTL, readStoredLanguage } from "./i18n";
 
 const INK = "#1B2430";
@@ -607,8 +608,10 @@ function errorWithReason(err, reasonKey, genericKey) {
 }
 
 // The screen each role lands on after login (and after the forced
-// password change). Clients and standalone users start on "setup".
+// password change). The system admin starts on the admin console; clients
+// and standalone users start on "setup".
 function homeViewForRole(roleId) {
+  if (roleId === 1) return "admin";
   if (roleId === 2 || roleId === 4) return "home";
   return "setup";
 }
@@ -4179,7 +4182,7 @@ export default function CalorieTrackerApp() {
   }
 
   useEffect(() => {
-    if (roleId === 2 || roleId === 4) {
+    if (roleId === 1 || roleId === 2 || roleId === 4) {
       setView(homeViewForRole(roleId));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -6777,6 +6780,7 @@ export default function CalorieTrackerApp() {
             {view === "notifications" && t("nav.notifications")}
             {view === "notes" && t("nav.notes")}
             {view === "account" && t("nav.account")}
+            {view === "admin" && t("nav.admin")}
             {view === "client-detail" && t("nav.clientDetail")}
             {view === "coach-detail" && t("nav.coachDetail")}
             {view === "client-meal-log" && t("nav.mealLog")}
@@ -6830,7 +6834,7 @@ export default function CalorieTrackerApp() {
         </div>
       </div>
 
-      {roleId !== 2 && roleId !== 4 && (
+      {roleId !== 1 && roleId !== 2 && roleId !== 4 && (
       <>
       <div style={{ display: "flex", gap: 4, marginBottom: 20 }}>
         {[
@@ -10182,6 +10186,38 @@ export default function CalorieTrackerApp() {
             )}
 
             {lightboxPhoto && <PhotoLightbox photo={lightboxPhoto} onClose={() => setLightboxPhoto(null)} />}
+          </div>
+        </div>
+      )}
+
+      {roleId === 1 && (
+        <div style={{ display: "flex", gap: 24, alignItems: "flex-start" }}>
+          <SidebarNav
+            items={[
+              { id: "admin", label: t("nav.admin"), icon: ShieldCheck },
+              { id: "account", label: t("nav.account"), icon: User },
+            ]}
+            view={view}
+            onSelect={setView}
+          />
+
+          <div style={{ flex: 1, minWidth: 0 }}>
+            {view === "admin" && (
+              <AdminConsole
+                ui={{
+                  panelStyle,
+                  labelStyle,
+                  inputStyle,
+                  primaryButtonStyle,
+                  secondaryButtonStyle,
+                  SectionTitle,
+                  CreatedCredentialsModal,
+                  colors: { INK_SOFT, GRID, PANEL, TEAL, TEAL_SOFT, RED, RED_SOFT },
+                }}
+              />
+            )}
+
+            {view === "account" && accountScreenContent}
           </div>
         </div>
       )}

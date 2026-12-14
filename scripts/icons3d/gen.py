@@ -1,10 +1,10 @@
-# Draws the app's own 3D menu icons as SVG (glossy blue/pink, matching
-# Mahmoud's chat and notes artwork). Run: python3 gen.py && node render.js,
+# Draws the app's own 3D menu icons as SVG (glossy green/amber, matching
+# Mahmoud's recolored chat and notes artwork). Run: python3 gen.py && node render.cjs (in the folder holding icons.json),
 # then crop/resize to src/assets/icons3d/<name>-{24,48,72,96}.webp.
 import math
 PAL = {
- 'blue': ('#6F86FF','#2E33C4','#1B1C86','#12126A'),   # light, mid, dark, depth
- 'pink': ('#FFB3C4','#E9607F','#C23A5E','#9E2A49'),
+ 'blue': ('#7FD9B0','#2A8A66','#1E6B52','#123F31'),   # app green: light, mid, dark, depth
+ 'pink': ('#FFE2A3','#F0B045','#C2821A','#8A5A0B'),   # amber accent
  'white':('#FFFFFF','#EEF1F8','#C9D0E2','#A9B1C8'),
 }
 def defs():
@@ -23,7 +23,7 @@ def part(shape, color, depth=(8,12), gloss=True, sw=0):
         out += f'<g fill="url(#gloss)"' + (' stroke="url(#gloss)"'+st if sw else '') + f'>{shape}</g>'
     return out
 def svg(body):
-    shadow = '<ellipse cx="266" cy="470" rx="150" ry="16" fill="#1B1C86" opacity="0.16" filter="url(#soft)"/>'
+    shadow = '<ellipse cx="266" cy="470" rx="150" ry="16" fill="#123F31" opacity="0.16" filter="url(#soft)"/>'
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><defs>{defs()}</defs>{shadow}{body}</svg>'
 
 def gear_path(cx,cy,ro,ri,teeth):
@@ -42,6 +42,11 @@ I['home'] = svg(
 I['users'] = svg(
   part('<circle cx="330" cy="150" r="64"/><path d="M220 360 C220 270 270 236 330 236 C390 236 440 270 440 360 Q440 384 416 384 L244 384 Q220 384 220 360Z"/>','pink')
   + part('<circle cx="200" cy="196" r="76"/><path d="M68 420 C68 316 128 284 200 284 C272 284 332 316 332 420 Q332 446 306 446 L94 446 Q68 446 68 420Z"/>','blue'))
+I['clients'] = svg(
+  part('<circle cx="216" cy="150" r="84"/>','blue')
+  + part('<path d="M64 420 C64 304 132 262 216 262 C300 262 368 304 368 420 Q368 446 342 446 L90 446 Q64 446 64 420Z"/>','blue')
+  + part('<path d="M372 262 C330 236 282 262 282 322 C282 386 330 440 372 440 C414 440 462 386 462 322 C462 262 414 236 372 262Z"/>','pink',depth=(6,9))
+  + part('<path d="M376 250 C380 214 404 196 436 194 C432 226 410 246 376 250Z"/>','blue',depth=(3,5)))
 I['user'] = svg(
   part('<circle cx="256" cy="160" r="92"/>','pink')
   + part('<path d="M100 420 C100 300 170 270 256 270 C342 270 412 300 412 420 Q412 448 384 448 L128 448 Q100 448 100 420Z"/>','blue'))
@@ -78,7 +83,7 @@ I['meal'] = svg(
 I['clock'] = svg(
   part('<circle cx="256" cy="256" r="196"/>','blue')
   + part('<circle cx="256" cy="256" r="150"/>','white',depth=(-4,-6),gloss=False)
-  + part('<path d="M256 160 L256 262 L326 306"/>','pink',depth=(4,6),gloss=False,sw=34).replace('fill="#9E2A49"','fill="none"').replace('fill="url(#g-pink)"','fill="none"')
+  + part('<path d="M256 160 L256 262 L326 306"/>','pink',depth=(4,6),gloss=False,sw=34).replace('fill="#8A5A0B"','fill="none"').replace('fill="url(#g-pink)"','fill="none"')
   + part('<circle cx="256" cy="262" r="20"/>','blue',depth=(2,3)))
-import json; json.dump(I, open('icons.json','w'))
+import json; json.dump(I, open('/tmp/icons/icons.json','w'))
 print(list(I))

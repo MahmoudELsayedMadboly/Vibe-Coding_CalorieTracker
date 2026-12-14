@@ -6,7 +6,7 @@ import { PasswordGateScreen } from "./screens/auth/PasswordGateScreen";
 import { AuthStatusScreen } from "./screens/auth/AuthLayout";
 import AdminConsole from "./admin/AdminConsole";
 import {
-  AppShell, Chat3dIcon, Notes3dIcon, Home3dIcon, Users3dIcon, User3dIcon, Clipboard3dIcon, Settings3dIcon, Bell3dIcon,
+  AppShell, Chat3dIcon, Notes3dIcon, Home3dIcon, Users3dIcon, Clients3dIcon, User3dIcon, Clipboard3dIcon, Settings3dIcon, Bell3dIcon,
   Shield3dIcon, ProfileCard3dIcon, Sliders3dIcon, Meal3dIcon, History3dIcon,
 } from "./ui";
 import { FeedbackBox } from "./screens/shell/FeedbackBox";
@@ -6636,7 +6636,7 @@ export default function CalorieTrackerApp() {
     roleId === 2
       ? [
           { id: "home", label: t("nav.home"), icon: Home3dIcon },
-          { id: "clients", label: t("nav.clients"), icon: Users3dIcon },
+          { id: "clients", label: t("nav.clients"), icon: Clients3dIcon },
           { id: "plans", label: t("nav.plans"), icon: Clipboard3dIcon },
           { id: "administration", label: t("nav.administration"), icon: Settings3dIcon },
           { id: "chat", label: t("nav.chat"), icon: Chat3dIcon, badge: chatUnreadTotal },
@@ -6653,7 +6653,7 @@ export default function CalorieTrackerApp() {
       ? [
           { id: "home", label: t("nav.home"), icon: Home3dIcon },
           { id: "users", label: t("nav.users"), icon: Users3dIcon },
-          { id: "clients", label: t("nav.clients"), icon: Clipboard3dIcon },
+          { id: "clients", label: t("nav.clients"), icon: Clients3dIcon },
           { id: "chat", label: t("nav.chat"), icon: Chat3dIcon, badge: chatUnreadTotal },
           { id: "notes", label: t("nav.notes"), icon: Notes3dIcon },
           { id: "account", label: t("nav.account"), icon: User3dIcon },

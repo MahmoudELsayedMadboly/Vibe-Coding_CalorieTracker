@@ -12,7 +12,7 @@ import { ReminderPopups } from "../../screens/shell/ReminderPopups";
 import {
   AppShell, Button, IconButton, Card, CardHeader, StatCard, ValuePill, ProgressBar, StatusChip, Table, Tabs, Dialog,
   Field, TextInput, Select, Textarea, Checkbox, Stack, Row, Grid, Chat3dIcon, Chat3dTileIcon,
-  Home3dIcon, Meal3dIcon, Users3dIcon, ProfileCard3dIcon, Settings3dIcon, Notes3dIcon, Bell3dIcon, User3dIcon,
+  Home3dIcon, Meal3dIcon, Users3dIcon, Clients3dIcon, ProfileCard3dIcon, Settings3dIcon, Notes3dIcon, Bell3dIcon, User3dIcon,
   Clipboard3dIcon, Shield3dIcon, Sliders3dIcon, History3dIcon,
 } from "..";
 
@@ -267,7 +267,7 @@ function Profile() {
 }
 
 const menuIcons = () => [
-  [Home3dIcon, t("nav.home")], [Users3dIcon, t("nav.clients")], [Clipboard3dIcon, t("nav.plans")], [Settings3dIcon, t("nav.administration")],
+  [Home3dIcon, t("nav.home")], [Clients3dIcon, t("nav.clients")], [Users3dIcon, t("nav.users")], [Clipboard3dIcon, t("nav.plans")], [Settings3dIcon, t("nav.administration")],
   [Chat3dIcon, t("nav.chat")], [Bell3dIcon, t("nav.notifications")], [Notes3dIcon, t("nav.notes")], [User3dIcon, t("nav.account")],
   [Shield3dIcon, t("nav.admin")], [ProfileCard3dIcon, t("nav.profile")], [Sliders3dIcon, t("nav.configuration")], [Meal3dIcon, t("nav.log")],
   [History3dIcon, t("nav.history")],
@@ -377,7 +377,7 @@ export default function Preview() {
   const nav = [
     { id: "home", label: t("nav.home"), icon: Home3dIcon },
     { id: "log", label: t("nav.log"), icon: Meal3dIcon },
-    { id: "clients", label: t("nav.clients"), icon: Users3dIcon },
+    { id: "clients", label: t("nav.clients"), icon: Clients3dIcon },
     { id: "chat", label: t("nav.chat"), icon: Chat3dIcon, badge: 3 },
     { id: "profile", label: t("nav.profile"), icon: ProfileCard3dIcon },
     { id: "administration", label: t("nav.administration"), icon: Settings3dIcon },

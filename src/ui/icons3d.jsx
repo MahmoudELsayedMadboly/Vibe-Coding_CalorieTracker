@@ -1,5 +1,6 @@
-// 3D icons. Chat and Notes are Mahmoud's own artwork; the others were drawn
-// for this app in the same glossy blue/pink style (source: scripts/icons3d).
+// 3D icons. Chat and Notes are Mahmoud's own artwork, recolored to
+// the app's green/amber; the others were drawn
+// for this app in the same glossy style (source: scripts/icons3d).
 // Each is resized to small WebP files so it stays light on phones, and is a
 // component with the same shape as a lucide icon, so it can be passed
 // anywhere an `icon` prop is accepted.
@@ -12,6 +13,10 @@ import notes24 from "../assets/icons3d/notes-24.webp";
 import notes48 from "../assets/icons3d/notes-48.webp";
 import notes72 from "../assets/icons3d/notes-72.webp";
 import notes96 from "../assets/icons3d/notes-96.webp";
+import clients24 from "../assets/icons3d/clients-24.webp";
+import clients48 from "../assets/icons3d/clients-48.webp";
+import clients72 from "../assets/icons3d/clients-72.webp";
+import clients96 from "../assets/icons3d/clients-96.webp";
 import home24 from "../assets/icons3d/home-24.webp";
 import home48 from "../assets/icons3d/home-48.webp";
 import home72 from "../assets/icons3d/home-72.webp";
@@ -68,6 +73,7 @@ function make3dIcon(set) {
 export const Chat3dIcon = make3dIcon({ 24: chat24, 48: chat48, 72: chat72, 96: chat96 });
 export const Notes3dIcon = make3dIcon({ 24: notes24, 48: notes48, 72: notes72, 96: notes96 });
 export const Home3dIcon = make3dIcon({ 24: home24, 48: home48, 72: home72, 96: home96 });
+export const Clients3dIcon = make3dIcon({ 24: clients24, 48: clients48, 72: clients72, 96: clients96 });
 export const Users3dIcon = make3dIcon({ 24: users24, 48: users48, 72: users72, 96: users96 });
 export const User3dIcon = make3dIcon({ 24: user24, 48: user48, 72: user72, 96: user96 });
 export const Clipboard3dIcon = make3dIcon({ 24: clipboard24, 48: clipboard48, 72: clipboard72, 96: clipboard96 });

@@ -1,6 +1,9 @@
 import { useState, useEffect, useMemo, useRef } from "react";
 import { Plus, Trash2, Check, AlertTriangle, TrendingDown, Save, Home, Users, ClipboardList, Bell, Settings, MessageSquare, Pencil, X, Send, User, StickyNote, Clock, Search, Coffee, Dumbbell, Utensils, Zap, Moon, Apple, ChevronLeft, ChevronRight, Camera, Paperclip, FileText, Image as ImageIcon, ShieldCheck } from "lucide-react";
 import { supabase } from "./supabaseClient";
+import { LoginScreen } from "./screens/auth/LoginScreen";
+import { PasswordGateScreen } from "./screens/auth/PasswordGateScreen";
+import { AuthStatusScreen } from "./screens/auth/AuthLayout";
 import AdminConsole from "./admin/AdminConsole";
 import { t, useLanguage, setLanguage, getLanguage, intlLocale, mirrorInRTL, readStoredLanguage } from "./i18n";
 
@@ -5771,102 +5774,33 @@ export default function CalorieTrackerApp() {
   }, [historyDayData, effectivePlan.calories]);
 
   if (session === undefined) {
-    return (
-      <div style={{ fontFamily: "'Inter', sans-serif", padding: "3rem", textAlign: "center", color: INK_SOFT }}>
-        {t("app.checkingSession")}
-      </div>
-    );
+    return <AuthStatusScreen message={t("app.checkingSession")} />;
   }
 
   if (session === null) {
     return (
-      <div style={{ fontFamily: "'Inter', sans-serif", background: PAPER, minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", padding: "2rem" }}>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
-          rel="stylesheet"
-        />
-        <div style={{ background: PANEL, border: `1px solid ${GRID}`, borderRadius: 6, padding: "2rem", width: "100%", maxWidth: 360 }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 12, marginBottom: 6 }}>
-            <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, color: TEAL, letterSpacing: 1.5, textTransform: "uppercase" }}>
-              {t("app.eyebrow")}
-            </div>
-            {/* Shows the other language in its own name; saved on this device
-                and applied to the account on its first login. */}
-            <button
-              lang={language === "ar" ? "en" : "ar"}
-              onClick={() => setLanguage(language === "ar" ? "en" : "ar").catch(() => setAuthError(t("language.loadError")))}
-              style={{ ...linkButtonStyle, fontSize: 12 }}
-            >
-              {language === "ar" ? t("language.en") : t("language.ar")}
-            </button>
-          </div>
-          <h1 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 22, fontWeight: 700, margin: "0 0 20px 0" }}>
-            {authMode === "signup" ? t("auth.signupTitle") : t("auth.loginTitle")}
-          </h1>
-
-          <label style={labelStyle}>{t("auth.email")}</label>
-          <input
-            type="email"
-            value={authEmail}
-            onChange={(e) => setAuthEmail(e.target.value)}
-            style={inputStyle}
-            autoComplete="email"
-          />
-
-          <label style={labelStyle}>{t("auth.password")}</label>
-          <input
-            type="password"
-            value={authPassword}
-            onChange={(e) => setAuthPassword(e.target.value)}
-            style={inputStyle}
-            autoComplete={authMode === "signup" ? "new-password" : "current-password"}
-          />
-          {authMode === "signup" && (
-            <div style={{ marginTop: -10, marginBottom: 14, fontSize: 11, color: INK_SOFT, lineHeight: 1.4 }}>
-              {t("password.rules")}
-            </div>
-          )}
-
-          <button
-            onClick={handleAuthSubmit}
-            disabled={authBusy}
-            style={{ ...primaryButtonStyle, width: "100%", marginTop: 4, opacity: authBusy ? 0.6 : 1 }}
-          >
-            {authBusy ? t("common.pleaseWait") : authMode === "signup" ? t("auth.signUp") : t("auth.logIn")}
-          </button>
-
-          {authError && (
-            <div style={{ marginTop: 10, padding: "8px 10px", background: RED_SOFT, color: RED, borderRadius: 4, fontSize: 12 }}>
-              {authError}
-            </div>
-          )}
-          {authNotice && (
-            <div style={{ marginTop: 10, padding: "8px 10px", background: TEAL_SOFT, color: TEAL, borderRadius: 4, fontSize: 12 }}>
-              {authNotice}
-            </div>
-          )}
-
-          <div style={{ marginTop: 16, textAlign: "center", fontSize: 12.5, color: INK_SOFT }}>
-            {authMode === "signup" ? t("auth.haveAccount") : t("auth.noAccount")}{" "}
-            <button
-              onClick={() => { setAuthMode(authMode === "signup" ? "login" : "signup"); setAuthError(null); setAuthNotice(null); }}
-              style={{ background: "none", border: "none", color: TEAL, fontWeight: 600, cursor: "pointer", padding: 0, fontSize: 12.5 }}
-            >
-              {authMode === "signup" ? t("auth.logIn") : t("auth.signUp")}
-            </button>
-          </div>
-        </div>
-      </div>
+      <LoginScreen
+        authMode={authMode}
+        email={authEmail}
+        onEmailChange={setAuthEmail}
+        password={authPassword}
+        onPasswordChange={setAuthPassword}
+        busy={authBusy}
+        error={authError}
+        notice={authNotice}
+        onSubmit={handleAuthSubmit}
+        onToggleMode={() => { setAuthMode(authMode === "signup" ? "login" : "signup"); setAuthError(null); setAuthNotice(null); }}
+        languageToggle={{
+          lang: language === "ar" ? "en" : "ar",
+          label: language === "ar" ? t("language.en") : t("language.ar"),
+          onClick: () => setLanguage(language === "ar" ? "en" : "ar").catch(() => setAuthError(t("language.loadError"))),
+        }}
+      />
     );
   }
 
   if (!loaded || passwordGate.userId !== session.user.id) {
-    return (
-      <div style={{ fontFamily: "'Inter', sans-serif", padding: "3rem", textAlign: "center", color: INK_SOFT }}>
-        {t("app.loadingData")}
-      </div>
-    );
+    return <AuthStatusScreen message={t("app.loadingData")} />;
   }
 
   // Forced password change gate. Every screen of the app renders below this
@@ -5877,82 +5811,19 @@ export default function CalorieTrackerApp() {
   const passwordGateStatus = passwordGate.status;
   if (passwordGateStatus !== "clear") {
     return (
-      <div style={{ fontFamily: "'Inter', sans-serif", background: PAPER, minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", padding: "2rem" }}>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
-          rel="stylesheet"
-        />
-        <div style={{ background: PANEL, border: `1px solid ${GRID}`, borderRadius: 6, padding: "2rem", width: "100%", maxWidth: 360 }}>
-          <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, color: TEAL, letterSpacing: 1.5, textTransform: "uppercase", marginBottom: 6 }}>
-            {t("app.eyebrow")}
-          </div>
-          {passwordGateStatus === "required" ? (
-            <>
-              <h1 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 22, fontWeight: 700, margin: "0 0 8px 0" }}>
-                {t("forcedPassword.title")}
-              </h1>
-              <div style={{ fontSize: 12.5, color: INK_SOFT, marginBottom: 18, lineHeight: 1.5 }}>
-                {t("forcedPassword.intro")}
-              </div>
-
-              <label style={labelStyle}>{t("password.new")}</label>
-              <input
-                type="password"
-                value={forcedPassword}
-                onChange={(e) => setForcedPassword(e.target.value)}
-                style={inputStyle}
-                autoComplete="new-password"
-                disabled={forcedPasswordBusy}
-              />
-              <label style={labelStyle}>{t("password.confirm")}</label>
-              <input
-                type="password"
-                value={forcedPasswordConfirm}
-                onChange={(e) => setForcedPasswordConfirm(e.target.value)}
-                style={inputStyle}
-                autoComplete="new-password"
-                disabled={forcedPasswordBusy}
-              />
-              <div style={{ marginTop: -10, marginBottom: 14, fontSize: 11, color: INK_SOFT, lineHeight: 1.4 }}>
-                {t("password.rules")}
-              </div>
-
-              <button
-                onClick={submitForcedPasswordChange}
-                disabled={forcedPasswordBusy}
-                style={{ ...primaryButtonStyle, width: "100%", marginTop: 4, opacity: forcedPasswordBusy ? 0.6 : 1 }}
-              >
-                {forcedPasswordBusy ? t("common.pleaseWait") : t("forcedPassword.submit")}
-              </button>
-
-              {forcedPasswordError && (
-                <div style={{ marginTop: 10, padding: "8px 10px", background: RED_SOFT, color: RED, borderRadius: 4, fontSize: 12 }}>
-                  {forcedPasswordError}
-                </div>
-              )}
-            </>
-          ) : (
-            <>
-              <h1 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 22, fontWeight: 700, margin: "0 0 8px 0" }}>
-                {t("loadFailed.title")}
-              </h1>
-              <div style={{ fontSize: 12.5, color: INK_SOFT, marginBottom: 18, lineHeight: 1.5 }}>
-                {saveError || t("loadFailed.body")}
-              </div>
-              <button onClick={() => window.location.reload()} style={{ ...primaryButtonStyle, width: "100%" }}>
-                {t("common.tryAgain")}
-              </button>
-            </>
-          )}
-
-          <div style={{ marginTop: 16, textAlign: "center" }}>
-            <button onClick={handleLogout} style={{ ...linkButtonStyle, fontSize: 12.5 }}>
-              {t("app.logOut")}
-            </button>
-          </div>
-        </div>
-      </div>
+      <PasswordGateScreen
+        status={passwordGateStatus}
+        password={forcedPassword}
+        onPasswordChange={setForcedPassword}
+        confirm={forcedPasswordConfirm}
+        onConfirmChange={setForcedPasswordConfirm}
+        busy={forcedPasswordBusy}
+        error={forcedPasswordError}
+        onSubmit={submitForcedPasswordChange}
+        loadErrorText={saveError}
+        onRetry={() => window.location.reload()}
+        onLogout={handleLogout}
+      />
     );
   }
 

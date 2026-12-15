@@ -1,9 +1,17 @@
-import { ArrowRight, Leaf, Lock, Mail } from "lucide-react";
+import { Lock, Mail } from "lucide-react";
 import { t } from "../../i18n";
 import { Alert, Button, Field, TextInput } from "../../ui";
 import { AuthLayout } from "./AuthLayout";
+import buttonArt from "../../assets/auth/login-button.webp";
 
-// Log in / Create an account, in Mahmoud's "Calorie Tracker" login design.
+// Mahmoud's fresh-nutrition button artwork (its baked-in "Login" word and
+// icon were removed; the label below is the live t() text).
+const artStyle = {
+  "--ct-btn-art": `url(${buttonArt})`,
+  "--ct-btn-art-ratio": "1592 / 354",
+};
+
+// Log in / Create an account, in Mahmoud's "Calorie Tracker" login picture.
 // Pure view: all state and handlers stay in App.jsx exactly as before; this
 // only lays them out. (Remember me, Forgot password and Google sign-in from
 // the design are new features and are not built here.)
@@ -64,8 +72,8 @@ export function LoginScreen({
         </Field>
       </div>
 
-      <Button block className="ct-auth-submit" icon={Leaf} iconEnd={ArrowRight} onClick={onSubmit} disabled={busy}>
-        <span className="ct-auth-submit-label">{busy ? t("common.pleaseWait") : signup ? t("auth.signUp") : t("auth.logIn")}</span>
+      <Button variant="art" onClick={onSubmit} disabled={busy} style={artStyle}>
+        {busy ? t("common.pleaseWait") : signup ? t("auth.signUp") : t("auth.logIn")}
       </Button>
 
       {error ? <Alert tone="danger" className="ct-auth-msg">{error}</Alert> : null}

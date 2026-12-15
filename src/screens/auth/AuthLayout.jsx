@@ -1,10 +1,12 @@
 import { Card, useLayout, LAYOUTS } from "../../ui";
-import panel480 from "../../assets/auth/login-panel-480.webp";
-import panel800 from "../../assets/auth/login-panel-800.webp";
+import scene1024 from "../../assets/auth/login-scene-1024.webp";
+import scene1536 from "../../assets/auth/login-scene-1536.webp";
 import brand320 from "../../assets/auth/login-brand-320.webp";
 import brand640 from "../../assets/auth/login-brand-640.webp";
 
-// Mahmoud's "Calorie Tracker" login artwork (logo, tagline and food photo).
+// Mahmoud's "Calorie Tracker" login picture (logo, tagline, food photo and
+// the white card with its waves; the card's own text was removed so the live
+// form can sit on it).
 // Decorative (alt=""): the page title and form say what the screen is.
 function Art({ className, src, srcSet, sizes }) {
   return <img className={className} src={src} srcSet={srcSet} sizes={sizes} alt="" aria-hidden="true" draggable="false" />;
@@ -21,22 +23,28 @@ function CardWave() {
 }
 
 // Frame for every signed-out / pre-app screen.
-//   Tablet landscape / desktop: artwork panel on the start side, form card
-//   on a soft green background beside it.
+//   Tablet landscape / desktop: the whole login picture, with the live form
+//   placed on its white card.
 //   Phone and tablet portrait, phone landscape: logo banner, form card below.
 export function AuthLayout({ children }) {
   const layout = useLayout();
-  const split = layout === LAYOUTS.tabletLandscape;
+  if (layout === LAYOUTS.tabletLandscape) {
+    const sceneSrcSet = `${scene1024} 1024w, ${scene1536} 1536w`;
+    return (
+      <div className="ct-root ct-auth ct-auth--scene" data-layout={layout}>
+        <Art className="ct-auth-scene-fill" src={scene1024} />
+        <div className="ct-auth-scene">
+          <Art className="ct-auth-scene-img" src={scene1536} srcSet={sceneSrcSet} sizes="100vw" />
+          <main className="ct-auth-scene-form">{children}</main>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="ct-root ct-auth" data-layout={layout}>
-      {split ? (
-        <aside className="ct-auth-art">
-          <Art className="ct-auth-art-img" src={panel800} srcSet={`${panel480} 480w, ${panel800} 800w`} sizes="55vw" />
-        </aside>
-      ) : null}
       <main className="ct-auth-main">
         <div className="ct-auth-column">
-          {split ? null : <Art className="ct-auth-banner" src={brand640} srcSet={`${brand320} 320w, ${brand640} 640w`} sizes="(max-width: 600px) 90vw, 480px" />}
+          <Art className="ct-auth-banner" src={brand640} srcSet={`${brand320} 320w, ${brand640} 640w`} sizes="(max-width: 600px) 90vw, 480px" />
           <Card className="ct-auth-card">
             {children}
             <CardWave />

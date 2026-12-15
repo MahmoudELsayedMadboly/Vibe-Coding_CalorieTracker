@@ -85,6 +85,7 @@ export const lightTheme = {
     "2xl": "20px",
     "3xl": "28px",
     "4xl": "32px",
+    authTitle: "40px", // login title on the big login picture
   },
   fontWeight: { regular: 400, medium: 500, semibold: 600, bold: 700 },
   lineHeight: { tight: 1.1, snug: 1.3, normal: 1.5 },
@@ -139,7 +140,6 @@ export const lightTheme = {
     accent: "linear-gradient(180deg, #26805F 0%, #1A5E48 100%)",
     accentHover: "linear-gradient(180deg, #227456 0%, #154F3C 100%)",
     authPage: "linear-gradient(160deg, #F3F8F5 0%, #E7F1ED 55%, #D7EADF 100%)", // login: soft green side
-    authButton: "linear-gradient(100deg, #2E8A63 0%, #1E6B52 50%, #154F3C 100%)",
     surface: "linear-gradient(180deg, #FFFFFF 0%, #FAFBFC 100%)",
     control: "linear-gradient(180deg, #FFFFFF 0%, #F6F7F9 100%)",
     navActive: "linear-gradient(180deg, #EEF6F2 0%, #DDEDE6 100%)",
@@ -151,7 +151,7 @@ export const lightTheme = {
     progressOver: "linear-gradient(180deg, #E5483C 0%, #B42318 100%)",
   },
 
-  elevation: { lift: "-1px", liftHover: "-2px" },
+  elevation: { lift: "-1px", liftHover: "-2px", artHover: "brightness(1.03) saturate(1.05)", artDisabled: "0.6", artFill: "blur(24px) saturate(1.1) brightness(1.02)" },
 
   size: {
     control: "44px", // minimum height of every button / input (a11y)
@@ -166,8 +166,15 @@ export const lightTheme = {
     bottomBar: "64px",
     contentMax: "1440px",
     dialog: "520px",
-    authControl: "52px", // login inputs and button
-    authArrow: "32px", // white arrow circle in the Log in button
+    authControl: "52px", // login inputs
+    artButton: "192px", // artwork Log in button: ~43px tall at its 4.5:1 shape, min 44px
+    // Login scene (Mahmoud's full login picture): its shape, and where the
+    // live form sits on the picture's white card, in % of the picture.
+    authSceneRatio: "1536 / 1024",
+    authFormStart: "62%",
+    authFormTop: "12%",
+    authFormWidth: "33.4%",
+    authFormHeight: "75%",
   },
 
   borderWidth: { thin: "1px", thick: "2px" },

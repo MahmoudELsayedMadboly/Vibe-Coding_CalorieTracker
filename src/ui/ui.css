@@ -510,12 +510,9 @@ select.ct-input { cursor: pointer; }
 .ct-auth-main { flex: 1 1 50%; display: flex; align-items: center; justify-content: center; padding: var(--ct-space-8) var(--ct-space-4); background: var(--ct-gradient-auth-page); }
 .ct-auth-card { position: relative; overflow: hidden; width: 100%; max-width: calc(var(--ct-space-12) * 8 + var(--ct-space-4)); padding: var(--ct-space-8) var(--ct-space-8) calc(var(--ct-space-12) + var(--ct-space-4)); background: var(--ct-color-surface); border-radius: var(--ct-radius-auth-card); box-shadow: var(--ct-shadow-dialog); }
 .ct-auth-title--center { text-align: center; color: var(--ct-color-accent-text); font-weight: var(--ct-font-weight-bold); margin-bottom: var(--ct-space-6); }
-.ct-auth-fields { display: flex; flex-direction: column; gap: var(--ct-space-4); }
+.ct-auth-fields { display: flex; flex-direction: column; gap: var(--ct-space-4); margin-bottom: var(--ct-space-6); }
 .ct-auth-fields .ct-field { margin: 0; }
 .ct-auth-input { min-height: var(--ct-size-auth-control); border-radius: var(--ct-radius-2xl); background: var(--ct-color-surface-subtle); }
-.ct-auth-submit { margin-top: var(--ct-space-6); min-height: var(--ct-size-auth-control); border-radius: var(--ct-radius-pill); justify-content: space-between; padding-inline: var(--ct-space-5) var(--ct-space-2); font-size: var(--ct-font-size-lg); background: var(--ct-gradient-auth-button); }
-.ct-auth-submit > svg:last-child { width: var(--ct-size-auth-arrow); height: var(--ct-size-auth-arrow); padding: var(--ct-space-2); border-radius: var(--ct-radius-pill); background: var(--ct-color-surface); color: var(--ct-color-accent-text); }
-.ct-auth-submit-label { flex: 1; text-align: center; }
 .ct-auth-wave { position: absolute; inset-inline: 0; bottom: 0; width: 100%; height: var(--ct-space-12); pointer-events: none; }
 .ct-auth-wave-back { fill: var(--ct-color-accent-soft); }
 .ct-auth-wave-front { fill: var(--ct-color-accent); opacity: 0.85; }
@@ -551,6 +548,39 @@ select.ct-input { cursor: pointer; }
   .ct-btn:hover, .ct-icon-btn:hover, .ct-card--interactive:hover { transform: none; }
 }
 .ct-auth-msg { margin-top: var(--ct-space-3); }
+
+/* Artwork button (login): picture background, live text label on top. */
+.ct-btn--art {
+  position: relative;
+  display: flex;
+  width: 100%;
+  max-width: var(--ct-size-art-button);
+  margin-inline: auto;
+  aspect-ratio: var(--ct-btn-art-ratio, 4.5);
+  min-height: var(--ct-size-control);
+  padding-block: 0;
+  padding-inline: var(--ct-space-3) 45%;
+  border: 0;
+  border-radius: var(--ct-radius-pill);
+  background: var(--ct-btn-art) center / cover no-repeat;
+  color: var(--ct-color-accent-text);
+  font-size: var(--ct-font-size-md);
+  font-weight: var(--ct-font-weight-bold);
+  box-shadow: var(--ct-shadow-raised);
+}
+.ct-btn--art:not(:disabled):hover { filter: var(--ct-elevation-art-hover); box-shadow: var(--ct-shadow-card-hover); }
+.ct-btn--art:disabled { background: var(--ct-btn-art) center / cover no-repeat; color: var(--ct-color-accent-text); opacity: var(--ct-elevation-art-disabled); box-shadow: none; }
+
+/* Login scene (tablet landscape / desktop): Mahmoud's whole login picture,
+   shown whole and centered; a blurred copy fills any spare space; the live
+   form sits on the picture's white card. Sizes inside scale with the scene. */
+.ct-auth--scene { position: relative; align-items: center; justify-content: center; overflow: hidden; height: 100vh; }
+.ct-auth-scene-fill { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: var(--ct-elevation-art-fill); transform: scale(1.1); }
+.ct-auth-scene { position: relative; aspect-ratio: var(--ct-size-auth-scene-ratio); width: min(100vw, calc(100vh * 1.5)); container-type: inline-size; }
+.ct-auth-scene-img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ct-auth-scene-form { position: absolute; inset-inline-start: var(--ct-size-auth-form-start); top: var(--ct-size-auth-form-top); width: var(--ct-size-auth-form-width); height: var(--ct-size-auth-form-height); display: flex; flex-direction: column; justify-content: center; overflow-y: auto; }
+.ct-auth-scene-form .ct-auth-title { font-size: clamp(var(--ct-font-size-3xl), 2.6cqw, var(--ct-font-size-auth-title)); }
+.ct-auth-scene-form .ct-auth-card-top { margin-bottom: var(--ct-space-3); }
 
 /* Sign-in screens are full-bleed: drop the default page margin only while one of them is shown. */
 body:has(.ct-auth),

@@ -9,12 +9,15 @@ import { PasswordGateScreen } from "../../screens/auth/PasswordGateScreen";
 import { AuthStatusScreen } from "../../screens/auth/AuthLayout";
 import { FeedbackBox } from "../../screens/shell/FeedbackBox";
 import { ReminderPopups } from "../../screens/shell/ReminderPopups";
+import sidebarLogo from "../../assets/dashboard/sidebar-logo.webp";
+import sidebarPromo176 from "../../assets/dashboard/sidebar-promo-176.webp";
+import sidebarPromo352 from "../../assets/dashboard/sidebar-promo-352.webp";
 import {
   AppShell, Button, IconButton, Card, CardHeader, StatCard, ValuePill, ProgressBar, StatusChip, Table, Tabs, Dialog,
   Field, TextInput, Select, Textarea, Checkbox, Stack, Row, Grid, Chat3dIcon, Chat3dTileIcon,
   Home3dIcon, Meal3dIcon, Users3dIcon, Clients3dIcon, ProfileCard3dIcon, Settings3dIcon, Notes3dIcon, Bell3dIcon, User3dIcon,
   Clipboard3dIcon, Shield3dIcon, Sliders3dIcon, History3dIcon, Users3dTileIcon, Clients3dTileIcon,
-  Dashboard, KpiRow, KpiCard, WidgetGrid, Widget,
+  Dashboard, KpiRow, KpiCard, WidgetGrid, Widget, WidgetCard, DonutChart, QuickActions, Bell3dTileIcon, Notes3dTileIcon,
 } from "..";
 
 // Design preview only: sample data, no Supabase, no saving. All labels come
@@ -38,6 +41,7 @@ const MEALS_TODAY = [
 
 // Owner Home sample (the real text lives in App.jsx, still English only).
 const OWNER_TEXT = ["Your coaches", "Clients", "View all clients →", "🔔 Upcoming reminders", "Today 4:30 PM", "Tomorrow 9:00 AM"];
+const OWNER_PROFILE = ["Madboly Nutrition", "owner@example.com"];
 const OWNER_DETAIL = ["2 invited, 9 active, 1 inactive", "6 invited, 170 active, 8 inactive"];
 
 const NOTE_TITLES = ["Call Sara about her new plan", "Review Omar's check-in photos"];
@@ -57,19 +61,47 @@ const statusChip = (s) =>
   : <StatusChip tone="neutral">{t("status.inactive")}</StatusChip>;
 
 function OwnerHome({ go }) {
+  const coaches = [
+    { name: "Hani Emam", clients: 48, status: "active" },
+    { name: "Sara Ahmed", clients: 32, status: "active" },
+    { name: "Ali Hassan", clients: 26, status: "invited" },
+  ];
   return (
     <Dashboard>
       <KpiRow>
         <KpiCard icon={Users3dTileIcon} label={OWNER_TEXT[0]} value={12} detail={OWNER_DETAIL[0]} />
-        <KpiCard
-          icon={Clients3dTileIcon}
-          label={OWNER_TEXT[1]}
-          value={184}
-          detail={OWNER_DETAIL[1]}
-          action={<Button variant="link" onClick={() => go("clients")}>{OWNER_TEXT[2]}</Button>}
-        />
+        <KpiCard icon={Clients3dTileIcon} label={OWNER_TEXT[1]} value={184} detail={OWNER_DETAIL[1]} />
+        <KpiCard icon={Bell3dTileIcon} label={OWNER_TEXT[3]} value={2} />
+        <KpiCard icon={Chat3dTileIcon} label={t("nav.chat")} value={3} />
       </KpiRow>
       <WidgetGrid>
+        <Widget size="half">
+          <WidgetCard title={t("nav.clients")} action={<Button variant="link" onClick={() => go("clients")}>{OWNER_TEXT[2]}</Button>}>
+            <DonutChart
+              centerValue={184}
+              centerLabel={t("nav.clients")}
+              segments={[
+                { id: "active", label: t("status.active"), value: 170, tone: "primary" },
+                { id: "invited", label: t("status.invited"), value: 6, tone: "sage" },
+                { id: "inactive", label: t("status.inactive"), value: 8, tone: "neutral" },
+              ]}
+            />
+          </WidgetCard>
+        </Widget>
+        <Widget size="half">
+          <WidgetCard title={OWNER_TEXT[0]} action={<Button variant="link">{t("nav.users")}</Button>}>
+            {coaches.map((c) => (
+              <div key={c.name} className="ct-list-row">
+                <span className="ct-avatar" aria-hidden="true">{c.name.charAt(0)}</span>
+                <div className="ct-list-row-main">
+                  <div className="ct-list-row-title">{c.name}</div>
+                  <span className="ct-list-row-meta"><Users size={14} aria-hidden="true" />{c.clients} {t("nav.clients")}</span>
+                </div>
+                <StatusChip tone={c.status === "active" ? "success" : "warning"}>{c.status === "active" ? t("status.active") : t("status.invited")}</StatusChip>
+              </div>
+            ))}
+          </WidgetCard>
+        </Widget>
         <Widget size="half">
           <section className="ct-card ct-card--padded ct-home-card">
             <h2 className="ct-subtitle ct-home-card-title">{OWNER_TEXT[3]}</h2>
@@ -83,6 +115,18 @@ function OwnerHome({ go }) {
               </div>
             ))}
           </section>
+        </Widget>
+        <Widget size="half">
+          <WidgetCard>
+            <QuickActions
+              items={[
+                { id: "users", label: t("nav.users"), icon: Users3dTileIcon, onSelect: () => go("clients") },
+                { id: "clients", label: t("nav.clients"), icon: Clients3dTileIcon, onSelect: () => go("clients") },
+                { id: "chat", label: t("nav.chat"), icon: Chat3dTileIcon, onSelect: () => go("chat") },
+                { id: "notes", label: t("nav.notes"), icon: Notes3dTileIcon, onSelect: () => go("profile") },
+              ]}
+            />
+          </WidgetCard>
         </Widget>
       </WidgetGrid>
     </Dashboard>
@@ -385,9 +429,14 @@ export default function Preview() {
       title={nav.find((n) => n.id === view)?.label}
       actions={<span className="ct-status-text">{t("app.savedStatus")}</span>}
       footerItem={{ label: t("app.logOut"), icon: LogOut, onSelect: auth.logout }}
+      logo={sidebarLogo}
+      profile={{ name: OWNER_PROFILE[0], detail: OWNER_PROFILE[1] }}
+      sidebarExtra={<img src={sidebarPromo176} srcSet={`${sidebarPromo176} 1x, ${sidebarPromo352} 2x`} alt="" aria-hidden="true" />}
     >
-      <FeedbackBox idea={idea} bug={bug} />
       {screens[view]}
+      <div style={{ marginTop: "var(--ct-space-7)" }}>
+        <FeedbackBox idea={idea} bug={bug} />
+      </div>
       <ReminderPopups popups={popups} onClose={closePopup} onCloseAll={() => setPopups([])} />
     </AppShell>
   );

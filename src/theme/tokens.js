@@ -176,7 +176,11 @@ export const lightTheme = {
     icon3d: "24px", // 3D image icons in nav
     icon3dTile: "40px", // 3D image icons in stat tiles
     icon3dPebble: "32px", // 3D menu icon on its round light badge (dark green menus)
-    kpiMin: "220px", // narrowest dashboard number card before it wraps
+    brandLogo: "36px", // leaf logo in the dark green menu
+    kpiMin: "200px", // narrowest dashboard number card before it wraps
+    donut: "150px", // ring chart on dashboard cards
+    quickAction: "120px", // narrowest quick-action tile
+    avatarSm: "36px", // initials circle in dashboard lists
     kpiIcon: "56px", // round icon badge on a dashboard number card
     sidebar: "223px",
     rail: "76px",

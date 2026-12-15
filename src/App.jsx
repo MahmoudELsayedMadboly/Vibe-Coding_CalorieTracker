@@ -6,10 +6,14 @@ import { PasswordGateScreen } from "./screens/auth/PasswordGateScreen";
 import { AuthStatusScreen } from "./screens/auth/AuthLayout";
 import AdminConsole from "./admin/AdminConsole";
 import {
-  AppShell, Button, Dashboard, KpiRow, KpiCard, WidgetGrid, Widget, Users3dTileIcon, Clients3dTileIcon, Chat3dIcon, Notes3dIcon, Home3dIcon, Users3dIcon, Clients3dIcon, User3dIcon, Clipboard3dIcon, Settings3dIcon, Bell3dIcon,
+  AppShell, Button, StatusChip, Dashboard, KpiRow, KpiCard, WidgetGrid, Widget, WidgetCard, DonutChart, QuickActions,
+  Users3dTileIcon, Clients3dTileIcon, Bell3dTileIcon, Notes3dTileIcon, Chat3dTileIcon, Chat3dIcon, Notes3dIcon, Home3dIcon, Users3dIcon, Clients3dIcon, User3dIcon, Clipboard3dIcon, Settings3dIcon, Bell3dIcon,
   Shield3dIcon, ProfileCard3dIcon, Sliders3dIcon, Meal3dIcon, History3dIcon,
 } from "./ui";
 import { FeedbackBox } from "./screens/shell/FeedbackBox";
+import sidebarLogo from "./assets/dashboard/sidebar-logo.webp";
+import sidebarPromo176 from "./assets/dashboard/sidebar-promo-176.webp";
+import sidebarPromo352 from "./assets/dashboard/sidebar-promo-352.webp";
 import { ReminderPopups } from "./screens/shell/ReminderPopups";
 import { t, useLanguage, setLanguage, getLanguage, intlLocale, mirrorInRTL, readStoredLanguage } from "./i18n";
 
@@ -410,6 +414,10 @@ function splitPhoneByDialCode(phone) {
 // owner_coaches.status lifecycle: invited → active (first password change,
 // set by a DB trigger) → inactive (owner deactivated).
 const COACH_STATUSES = ["invited", "active", "inactive"];
+
+// Titles shown in more than one place on Home (still English-only text).
+const OWNER_COACHES_TITLE = "Your coaches";
+const REMINDERS_TITLE = "🔔 Upcoming reminders";
 
 function coachStatusMeta(status) {
   if (status === "active") return { label: t("status.active"), color: GREEN, soft: GREEN_SOFT };
@@ -6325,7 +6333,7 @@ export default function CalorieTrackerApp() {
   function renderRemindersCard() {
     return (
       <HomeCard
-        title="🔔 Upcoming reminders"
+        title={REMINDERS_TITLE}
         accent={
           !homeReminders.data || homeReminders.data.items.length === 0
             ? GREEN
@@ -6698,6 +6706,13 @@ export default function CalorieTrackerApp() {
       navLabel={t("app.title")}
       actions={<span className="ct-status-text">{saving ? t("app.savingStatus") : t("app.savedStatus")}</span>}
       footerItem={{ label: t("app.logOut"), icon: LogOut, onSelect: handleLogout }}
+      logo={sidebarLogo}
+      profile={session ? { name: organizationName || session.user.email, detail: organizationName ? session.user.email : undefined } : undefined}
+      sidebarExtra={
+        roleId === 2 || roleId === 4 ? (
+          <img src={sidebarPromo176} srcSet={`${sidebarPromo176} 1x, ${sidebarPromo352} 2x`} alt="" aria-hidden="true" draggable="false" />
+        ) : null
+      }
     >
       <link rel="preconnect" href="https://fonts.googleapis.com" />
       <link
@@ -6705,10 +6720,6 @@ export default function CalorieTrackerApp() {
         rel="stylesheet"
       />
 
-      <FeedbackBox
-        idea={{ value: ideaText, onChange: setIdeaText, onSend: () => submitFeedback("idea"), flash: ideaFlash, error: ideaError }}
-        bug={{ value: bugText, onChange: setBugText, onSend: () => submitFeedback("bug"), flash: bugFlash, error: bugError }}
-      />
 
       {roleId !== 1 && roleId !== 2 && roleId !== 4 && (
       <>
@@ -10045,43 +10056,119 @@ export default function CalorieTrackerApp() {
         <div>
           <div>
             {view === "home" && (
-              // Owner dashboard. To add a card later: a number goes in
-              // KpiRow as another KpiCard; anything bigger goes in WidgetGrid
-              // as another Widget (size half / third / two-thirds / full).
+              // Owner dashboard, laid out like the Forest Green design:
+              // number cards, then two rows of widgets. To add a card later:
+              // a number goes in KpiRow as another KpiCard; anything bigger
+              // goes in WidgetGrid as another Widget (size half / third /
+              // two-thirds / full). Only data the app already loads is shown.
               <Dashboard>
                 <KpiRow>
                   <KpiCard
                     icon={Users3dTileIcon}
-                    label="Your coaches"
-                    {...homeKpiState(ownerCoaches, (coaches) =>
-                      coaches.length === 0
-                        ? { empty: <>You don't have any coaches yet. Add one from Users.</> }
-                        : {
-                            value: coaches.length,
-                            detail: COACH_STATUSES.map((st) => `${coaches.filter((c) => c.status === st).length} ${st}`).join(", "),
-                          }
-                    )}
+                    label={OWNER_COACHES_TITLE}
+                    {...homeKpiState(ownerCoaches, (coaches) => ({
+                      value: coaches.length,
+                      detail: COACH_STATUSES.map((st) => `${coaches.filter((c) => c.status === st).length} ${st}`).join(", "),
+                    }))}
                   />
                   <KpiCard
                     icon={Clients3dTileIcon}
                     label="Clients"
-                    {...homeKpiState(ownerClients, (ownerClientRows) =>
-                      ownerClientRows.length === 0
-                        ? { empty: <>No clients yet.</> }
-                        : {
-                            value: ownerClientRows.length,
-                            detail: COACH_STATUSES.map((st) => `${ownerClientRows.filter((c) => c.status === st).length} ${st}`).join(", "),
-                            action: (
-                              <Button variant="link" onClick={() => setView("clients")}>
-                                View all clients →
-                              </Button>
-                            ),
-                          }
-                    )}
+                    {...homeKpiState(ownerClients, (ownerClientRows) => ({
+                      value: ownerClientRows.length,
+                      detail: COACH_STATUSES.map((st) => `${ownerClientRows.filter((c) => c.status === st).length} ${st}`).join(", "),
+                    }))}
                   />
+                  <KpiCard
+                    icon={Bell3dTileIcon}
+                    label={REMINDERS_TITLE}
+                    {...homeKpiState(homeReminders, (data) => ({ value: data.total }))}
+                  />
+                  <KpiCard icon={Chat3dTileIcon} label={t("nav.chat")} value={chatUnreadTotal} />
                 </KpiRow>
+
                 <WidgetGrid>
+                  <Widget size="half">
+                    <WidgetCard
+                      title={t("nav.clients")}
+                      action={
+                        <Button variant="link" onClick={() => setView("clients")}>
+                          View all clients →
+                        </Button>
+                      }
+                    >
+                      {ownerClients.status === "error" ? (
+                        <div className="ct-alert ct-alert--danger">{ownerClients.error}</div>
+                      ) : ownerClients.data == null ? (
+                        <div className="ct-hint">{t("common.loading")}</div>
+                      ) : ownerClients.data.length === 0 ? (
+                        <HomeEmptyState>No clients yet.</HomeEmptyState>
+                      ) : (
+                        <DonutChart
+                          centerValue={ownerClients.data.length}
+                          centerLabel={t("nav.clients")}
+                          segments={COACH_STATUSES.map((st) => ({
+                            id: st,
+                            label: coachStatusMeta(st).label,
+                            value: ownerClients.data.filter((c) => c.status === st).length,
+                            tone: st === "active" ? "primary" : st === "invited" ? "sage" : "neutral",
+                          }))}
+                        />
+                      )}
+                    </WidgetCard>
+                  </Widget>
+
+                  <Widget size="half">
+                    <WidgetCard
+                      title={OWNER_COACHES_TITLE}
+                      action={
+                        <Button variant="link" onClick={() => setView("users")}>
+                          {t("nav.users")}
+                        </Button>
+                      }
+                    >
+                      {ownerCoaches.status === "error" ? (
+                        <div className="ct-alert ct-alert--danger">{ownerCoaches.error}</div>
+                      ) : ownerCoaches.data == null ? (
+                        <div className="ct-hint">{t("common.loading")}</div>
+                      ) : ownerCoaches.data.length === 0 ? (
+                        <HomeEmptyState>You don't have any coaches yet. Add one from Users.</HomeEmptyState>
+                      ) : (
+                        ownerCoaches.data.slice(0, 5).map((coach) => (
+                          <div key={coach.id} className="ct-list-row">
+                            <span className="ct-avatar" aria-hidden="true">
+                              {coach.name.trim().charAt(0).toUpperCase()}
+                            </span>
+                            <div className="ct-list-row-main">
+                              <div className="ct-list-row-title">{coach.name}</div>
+                              <span className="ct-list-row-meta">
+                                <Users size={14} aria-hidden="true" />
+                                {coach.clientCount} {t("nav.clients")}
+                              </span>
+                            </div>
+                            <StatusChip tone={coach.status === "active" ? "success" : coach.status === "invited" ? "warning" : "neutral"}>
+                              {coachStatusMeta(coach.status).label}
+                            </StatusChip>
+                          </div>
+                        ))
+                      )}
+                    </WidgetCard>
+                  </Widget>
+
                   <Widget size="half">{renderRemindersCard()}</Widget>
+
+                  <Widget size="half">
+                    <WidgetCard>
+                      <QuickActions
+                        items={[
+                          { id: "users", label: t("nav.users"), icon: Users3dTileIcon, onSelect: () => setView("users") },
+                          { id: "clients", label: t("nav.clients"), icon: Clients3dTileIcon, onSelect: () => setView("clients") },
+                          { id: "chat", label: t("nav.chat"), icon: Chat3dTileIcon, onSelect: () => setView("chat") },
+                          { id: "notes", label: t("nav.notes"), icon: Notes3dTileIcon, onSelect: () => setView("notes") },
+                        ]}
+                      />
+                    </WidgetCard>
+                  </Widget>
                 </WidgetGrid>
               </Dashboard>
             )}
@@ -10445,6 +10532,14 @@ export default function CalorieTrackerApp() {
           </div>
         </div>
       )}
+
+      {/* Idea / bug box: below each screen's content (Forest Green layout). */}
+      <div style={{ marginTop: "var(--ct-space-7)" }}>
+        <FeedbackBox
+          idea={{ value: ideaText, onChange: setIdeaText, onSend: () => submitFeedback("idea"), flash: ideaFlash, error: ideaError }}
+          bug={{ value: bugText, onChange: setBugText, onSend: () => submitFeedback("bug"), flash: bugFlash, error: bugError }}
+        />
+      </div>
 
       {session && (roleId === 2 || roleId === 4) && (
         <NoteReminderAlerts

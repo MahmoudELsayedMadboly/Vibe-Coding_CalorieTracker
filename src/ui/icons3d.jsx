@@ -87,3 +87,5 @@ export const History3dIcon = make3dIcon({ 24: clock24, 48: clock48, 72: clock72,
 export const Chat3dTileIcon = (props) => <Chat3dIcon {...props} size="tile" />;
 export const Users3dTileIcon = (props) => <Users3dIcon {...props} size="tile" />;
 export const Clients3dTileIcon = (props) => <Clients3dIcon {...props} size="tile" />;
+export const Bell3dTileIcon = (props) => <Bell3dIcon {...props} size="tile" />;
+export const Notes3dTileIcon = (props) => <Notes3dIcon {...props} size="tile" />;

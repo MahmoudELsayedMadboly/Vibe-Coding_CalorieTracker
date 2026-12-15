@@ -5,13 +5,18 @@ import { IconButton } from "./Button";
 import { useLayout, LAYOUTS } from "./useLayout";
 
 // Logo: the two-bowl Nutrigo mark + the app name.
-export function Brand({ name, showName = true }) {
+// logo: optional image (the leaf logo on the dark green menu).
+export function Brand({ name, showName = true, logo }) {
   return (
     <span className="ct-brand">
-      <span className="ct-brand-mark" aria-hidden="true">
-        <span />
-        <span />
-      </span>
+      {logo ? (
+        <img className="ct-brand-logo" src={logo} alt="" aria-hidden="true" draggable="false" />
+      ) : (
+        <span className="ct-brand-mark" aria-hidden="true">
+          <span />
+          <span />
+        </span>
+      )}
       {showName ? <span>{name}</span> : <span className="ct-sr-only">{name}</span>}
     </span>
   );
@@ -84,7 +89,9 @@ export function BottomTabBar({ items, currentId, onNavigate, label }) {
 // Props are all existing app data: nav items [{ id, label, icon, badge }],
 // the current view id, the onNavigate handler, title and top-bar actions.
 // footerItem ({ label, icon, onSelect }, e.g. Log out) sits at the bottom of
-// the sidebar and the rail; on phones (no sidebar) it is an icon button at
+// the sidebar and the rail. logo: brand image for the dark menu. profile
+// ({ name, detail }): who is signed in, under the brand. sidebarExtra: a
+// decorative block above the footer (wide sidebar only). On phones (no sidebar) it is an icon button at
 // the end of the top bar. eyebrow is a small caps line above the title.
 export function AppShell({
   appName,
@@ -97,6 +104,9 @@ export function AppShell({
   footerItem,
   navLabel,
   railToggleLabel,
+  logo,
+  profile,
+  sidebarExtra,
   children,
 }) {
   const layout = useLayout();
@@ -118,8 +128,20 @@ export function AppShell({
 
   const fullSidebar = (extraClass) => (
     <aside className={cx("ct-sidebar", extraClass)}>
-      <Brand name={appName} />
+      <Brand name={appName} logo={logo} />
+      {profile ? (
+        <div className="ct-sidebar-profile">
+          <span className="ct-avatar" aria-hidden="true">
+            {(profile.name || "?").trim().charAt(0).toUpperCase()}
+          </span>
+          <span className="ct-sidebar-profile-text">
+            <span className="ct-sidebar-profile-name">{profile.name}</span>
+            {profile.detail ? <span className="ct-sidebar-profile-detail">{profile.detail}</span> : null}
+          </span>
+        </div>
+      ) : null}
       <NavList items={navItems} currentId={currentId} onNavigate={onNavigate} label={navLabel} />
+      {sidebarExtra ? <div className="ct-sidebar-extra">{sidebarExtra}</div> : null}
       {footer(false)}
     </aside>
   );
@@ -134,7 +156,7 @@ export function AppShell({
 
   const topBar = (
     <header className="ct-topbar">
-      {layout === LAYOUTS.phonePortrait || layout === LAYOUTS.phoneLandscape ? <Brand name={appName} showName={false} /> : null}
+      {layout === LAYOUTS.phonePortrait || layout === LAYOUTS.phoneLandscape ? <Brand name={appName} showName={false} logo={logo} /> : null}
       {layout === LAYOUTS.phoneLandscape ? (
         <nav className="ct-topbar-nav" aria-label={navLabel}>
           {navItems.map((item) => (
@@ -169,7 +191,7 @@ export function AppShell({
               onClick={() => setRailOpen(true)}
               style={{ justifyContent: "center", padding: 0, width: "var(--ct-size-control)" }}
             >
-              <Brand name={appName} showName={false} />
+              <Brand name={appName} showName={false} logo={logo} />
             </button>
             <NavList items={navItems} currentId={currentId} onNavigate={onNavigate} iconOnly label={navLabel} />
             {footer(true)}

@@ -1,18 +1,12 @@
+import { ArrowRight, Leaf, Lock, Mail } from "lucide-react";
 import { t } from "../../i18n";
 import { Alert, Button, Field, TextInput } from "../../ui";
 import { AuthLayout } from "./AuthLayout";
-import buttonArt from "../../assets/auth/login-button.webp";
 
-// Mahmoud's fresh-nutrition button artwork (its baked-in "Login" word and
-// icon were removed; the label below is the live t() text).
-const artStyle = {
-  "--ct-btn-art": `url(${buttonArt})`,
-  "--ct-btn-art-ratio": "1592 / 354",
-  marginTop: "var(--ct-space-2)",
-};
-
-// Log in / Create an account. Pure view: all state and handlers stay in
-// App.jsx exactly as before; this only lays them out.
+// Log in / Create an account, in Mahmoud's "Calorie Tracker" login design.
+// Pure view: all state and handlers stay in App.jsx exactly as before; this
+// only lays them out. (Remember me, Forgot password and Google sign-in from
+// the design are new features and are not built here.)
 export function LoginScreen({
   authMode,
   email,
@@ -37,26 +31,41 @@ export function LoginScreen({
           {languageToggle.label}
         </Button>
       </div>
-      <h1 className="ct-auth-title">{signup ? t("auth.signupTitle") : t("auth.loginTitle")}</h1>
-      <div style={{ height: "var(--ct-space-4)" }} />
+      <h1 className="ct-auth-title ct-auth-title--center">{signup ? t("auth.signupTitle") : t("auth.loginTitle")}</h1>
 
-      <Field label={t("auth.email")}>
-        {(p) => <TextInput {...p} type="email" value={email} onChange={(e) => onEmailChange(e.target.value)} autoComplete="email" />}
-      </Field>
-      <Field label={t("auth.password")} hint={signup ? t("password.rules") : undefined}>
-        {(p) => (
-          <TextInput
-            {...p}
-            type="password"
-            value={password}
-            onChange={(e) => onPasswordChange(e.target.value)}
-            autoComplete={signup ? "new-password" : "current-password"}
-          />
-        )}
-      </Field>
+      <div className="ct-auth-fields">
+        <Field label={t("auth.email")} hideLabel>
+          {(p) => (
+            <TextInput
+              {...p}
+              icon={Mail}
+              className="ct-auth-input"
+              type="email"
+              placeholder={t("auth.email")}
+              value={email}
+              onChange={(e) => onEmailChange(e.target.value)}
+              autoComplete="email"
+            />
+          )}
+        </Field>
+        <Field label={t("auth.password")} hideLabel hint={signup ? t("password.rules") : undefined}>
+          {(p) => (
+            <TextInput
+              {...p}
+              icon={Lock}
+              className="ct-auth-input"
+              type="password"
+              placeholder={t("auth.password")}
+              value={password}
+              onChange={(e) => onPasswordChange(e.target.value)}
+              autoComplete={signup ? "new-password" : "current-password"}
+            />
+          )}
+        </Field>
+      </div>
 
-      <Button variant="art" onClick={onSubmit} disabled={busy} style={artStyle}>
-        {busy ? t("common.pleaseWait") : signup ? t("auth.signUp") : t("auth.logIn")}
+      <Button block className="ct-auth-submit" icon={Leaf} iconEnd={ArrowRight} onClick={onSubmit} disabled={busy}>
+        <span className="ct-auth-submit-label">{busy ? t("common.pleaseWait") : signup ? t("auth.signUp") : t("auth.logIn")}</span>
       </Button>
 
       {error ? <Alert tone="danger" className="ct-auth-msg">{error}</Alert> : null}

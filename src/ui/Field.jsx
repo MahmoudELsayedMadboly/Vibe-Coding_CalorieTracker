@@ -5,13 +5,14 @@ import { cx } from "./cx";
 // Label + control + hint/error, wired with ids for screen readers.
 // The child is a render function receiving the a11y props:
 //   <Field label={t("...")}>{(p) => <TextInput {...p} value=... />}</Field>
-export function Field({ label, hint, error, className, children }) {
+// hideLabel keeps the label for screen readers only (the placeholder shows it).
+export function Field({ label, hideLabel = false, hint, error, className, children }) {
   const id = useId();
   const describedBy = error ? `${id}-err` : hint ? `${id}-hint` : undefined;
   return (
     <div className={cx("ct-field", className)}>
       {label ? (
-        <label className="ct-label" htmlFor={id}>
+        <label className={hideLabel ? "ct-sr-only" : "ct-label"} htmlFor={id}>
           {label}
         </label>
       ) : null}

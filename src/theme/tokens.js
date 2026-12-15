@@ -111,6 +111,7 @@ export const lightTheme = {
     xl: "8px", // nav items
     "2xl": "10px", // cards, dialogs
     pill: "999px", // count badges
+    authCard: "24px", // login card
   },
 
   // Depth: layered soft shadows (Mahmoud asked for a more 3D feel).
@@ -137,6 +138,8 @@ export const lightTheme = {
   gradient: {
     accent: "linear-gradient(180deg, #26805F 0%, #1A5E48 100%)",
     accentHover: "linear-gradient(180deg, #227456 0%, #154F3C 100%)",
+    authPage: "linear-gradient(160deg, #F3F8F5 0%, #E7F1ED 55%, #D7EADF 100%)", // login: soft green side
+    authButton: "linear-gradient(100deg, #2E8A63 0%, #1E6B52 50%, #154F3C 100%)",
     surface: "linear-gradient(180deg, #FFFFFF 0%, #FAFBFC 100%)",
     control: "linear-gradient(180deg, #FFFFFF 0%, #F6F7F9 100%)",
     navActive: "linear-gradient(180deg, #EEF6F2 0%, #DDEDE6 100%)",
@@ -148,7 +151,7 @@ export const lightTheme = {
     progressOver: "linear-gradient(180deg, #E5483C 0%, #B42318 100%)",
   },
 
-  elevation: { lift: "-1px", liftHover: "-2px", artHover: "brightness(1.03) saturate(1.05)", artDisabled: "0.6", artFill: "blur(24px) saturate(1.1) brightness(1.02)" },
+  elevation: { lift: "-1px", liftHover: "-2px" },
 
   size: {
     control: "44px", // minimum height of every button / input (a11y)
@@ -163,7 +166,8 @@ export const lightTheme = {
     bottomBar: "64px",
     contentMax: "1440px",
     dialog: "520px",
-    artButton: "224px", // artwork Log in button: ~50px tall at its 4.5:1 shape
+    authControl: "52px", // login inputs and button
+    authArrow: "32px", // white arrow circle in the Log in button
   },
 
   borderWidth: { thin: "1px", thick: "2px" },

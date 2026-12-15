@@ -46,7 +46,9 @@ for (const file of readdirSync(assets)) {
 // so the page works the same when opened as a single file.
 const scripts = [];
 html = html.replace(/<script type="module">[\s\S]*?<\/script>/g, (m) => (scripts.push(m), ""));
-html = html.replace("</body>", scripts.join("\n") + "\n</body>");
+// Function replacement: the bundle can contain "$&" etc., which a string
+// replacement would expand.
+html = html.replace("</body>", () => scripts.join("\n") + "\n</body>");
 if (!html.startsWith("<!DOCTYPE html>")) html = "<!DOCTYPE html>\n" + html.replace(/^<!doctype html>\s*/i, "");
 writeFileSync(htmlPath, html);
 console.log(`Built ${htmlPath} (${Math.round(html.length / 1024)} KB)`);

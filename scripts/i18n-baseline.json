@@ -350,6 +350,7 @@
     "You haven't defined any plan types yet.": 1,
     "Your account has been deactivated by your organization owner. Contact them for access.": 1,
     "Your clients": 1,
+    "Your coaches": 1,
     "Your coaches don't have any clients yet.": 1,
     "Your own food list": 1,
     "baseline": 1,
@@ -391,6 +392,7 @@
     "← Back to clients": 3,
     "← Back to events": 1,
     "⚠ Needs attention": 1,
-    "💬 Unread messages": 1
+    "💬 Unread messages": 1,
+    "🔔 Upcoming reminders": 1
   }
 }

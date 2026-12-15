@@ -12,6 +12,7 @@ export { Tabs } from "./Tabs";
 export { Alert } from "./Alert";
 export { Dialog } from "./Dialog";
 export { Stack, Row, Grid, PageHeader } from "./Layout";
+export { Dashboard, KpiRow, KpiCard, WidgetGrid, Widget } from "./Dashboard";
 export { AppShell, Brand, NavItem, BottomTabBar } from "./AppShell";
 export * from "./icons3d";
 export { useLayout, useGridColumns, LAYOUTS } from "./useLayout";

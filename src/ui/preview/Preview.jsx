@@ -1,7 +1,7 @@
 import { useState } from "react";
 import {
   Home, Users, ClipboardList, Bell, Settings, Search, Plus, Save, Zap,
-  LogOut, User, UtensilsCrossed, Send, Trash2, Beef, Wheat, Droplet,
+  LogOut, User, UtensilsCrossed, Check, Send, Trash2, Beef, Wheat, Droplet,
 } from "lucide-react";
 import { t, useLanguage } from "../../i18n";
 import { LoginScreen } from "../../screens/auth/LoginScreen";
@@ -13,7 +13,8 @@ import {
   AppShell, Button, IconButton, Card, CardHeader, StatCard, ValuePill, ProgressBar, StatusChip, Table, Tabs, Dialog,
   Field, TextInput, Select, Textarea, Checkbox, Stack, Row, Grid, Chat3dIcon, Chat3dTileIcon,
   Home3dIcon, Meal3dIcon, Users3dIcon, Clients3dIcon, ProfileCard3dIcon, Settings3dIcon, Notes3dIcon, Bell3dIcon, User3dIcon,
-  Clipboard3dIcon, Shield3dIcon, Sliders3dIcon, History3dIcon,
+  Clipboard3dIcon, Shield3dIcon, Sliders3dIcon, History3dIcon, Users3dTileIcon, Clients3dTileIcon,
+  Dashboard, KpiRow, KpiCard, WidgetGrid, Widget,
 } from "..";
 
 // Design preview only: sample data, no Supabase, no saving. All labels come
@@ -35,6 +36,10 @@ const MEALS_TODAY = [
   { meal: "dinner", food: "Tuna salad", g: 220, k: 260 },
 ];
 
+// Owner Home sample (the real text lives in App.jsx, still English only).
+const OWNER_TEXT = ["Your coaches", "Clients", "View all clients →", "🔔 Upcoming reminders", "Today 4:30 PM", "Tomorrow 9:00 AM"];
+const OWNER_DETAIL = ["2 invited, 9 active, 1 inactive", "6 invited, 170 active, 8 inactive"];
+
 const NOTE_TITLES = ["Call Sara about her new plan", "Review Omar's check-in photos"];
 
 const MESSAGES = [
@@ -51,50 +56,36 @@ const statusChip = (s) =>
   : s === "invited" ? <StatusChip tone="info">{t("status.invited")}</StatusChip>
   : <StatusChip tone="neutral">{t("status.inactive")}</StatusChip>;
 
-function CoachHome({ go }) {
+function OwnerHome({ go }) {
   return (
-    <Stack gap={6}>
-      <Card>
-        <Grid cols={{ "tablet-landscape": 4 }}>
-          <StatCard icon={Users} tone="accent" label={t("nav.clients")} value="24" />
-          <StatCard icon={ClipboardList} tone="saffron" label={t("nav.plans")} value="11" />
-          <StatCard icon={Chat3dTileIcon} tone="neutral" label={t("nav.chat")} value="6" />
-          <StatCard icon={Bell} tone="neutral" label={t("nav.notifications")} value="2" />
-        </Grid>
-      </Card>
-      <Grid cols={{ "tablet-landscape": 2 }}>
-        <Card padded interactive>
-          <CardHeader title={t("nav.clients")} actions={<Button variant="link" onClick={() => go("clients")}>{t("nav.clients")}</Button>} />
-          <Stack gap={4}>
-            {CLIENTS.filter((c) => c.status === "active").map((c) => (
-              <Stack key={c.name} gap={2}>
-                <Row justify="between">
-                  <strong>{c.name}</strong>
-                  <span className="ct-text-muted">{t("log.ofTarget", { actual: c.today, target: c.target })}</span>
-                </Row>
-                <ProgressBar value={c.today} max={c.target} label={c.name} />
-              </Stack>
-            ))}
-          </Stack>
-        </Card>
-        <Card padded interactive>
-          <CardHeader title={t("nav.chat")} />
-          <Stack gap={3}>
-            {MESSAGES.slice(0, 2).map((m, i) => (
-              <Row key={i} gap={3} align="flex-start">
-                <span className="ct-stat-icon ct-stat-icon--saffron" style={{ width: "var(--ct-size-control)", height: "var(--ct-size-control)", borderRadius: "var(--ct-radius-lg)" }}>
-                  <User />
-                </span>
+    <Dashboard>
+      <KpiRow>
+        <KpiCard icon={Users3dTileIcon} label={OWNER_TEXT[0]} value={12} detail={OWNER_DETAIL[0]} />
+        <KpiCard
+          icon={Clients3dTileIcon}
+          label={OWNER_TEXT[1]}
+          value={184}
+          detail={OWNER_DETAIL[1]}
+          action={<Button variant="link" onClick={() => go("clients")}>{OWNER_TEXT[2]}</Button>}
+        />
+      </KpiRow>
+      <WidgetGrid>
+        <Widget size="half">
+          <section className="ct-card ct-card--padded ct-home-card">
+            <h2 className="ct-subtitle ct-home-card-title">{OWNER_TEXT[3]}</h2>
+            {NOTE_TITLES.map((title, i) => (
+              <div key={title} className="ct-home-row">
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <Row justify="between"><strong>{CLIENTS[i].name}</strong><span className="ct-text-muted">{m.time}</span></Row>
-                  <div className="ct-text-muted">{m.text}</div>
+                  <strong>{title}</strong>
+                  <div className="ct-hint">{OWNER_TEXT[4 + i]}</div>
                 </div>
-              </Row>
+                <IconButton icon={Check} variant="outline" label={title} />
+              </div>
             ))}
-          </Stack>
-        </Card>
-      </Grid>
-    </Stack>
+          </section>
+        </Widget>
+      </WidgetGrid>
+    </Dashboard>
   );
 }
 
@@ -382,7 +373,7 @@ export default function Preview() {
     { id: "profile", label: t("nav.profile"), icon: ProfileCard3dIcon },
     { id: "administration", label: t("nav.administration"), icon: Settings3dIcon },
   ];
-  const screens = { home: <CoachHome go={setView} />, log: <DailyLog />, clients: <Clients />, chat: <Chat />, profile: <Profile />, administration: <Components /> };
+  const screens = { home: <OwnerHome go={setView} />, log: <DailyLog />, clients: <Clients />, chat: <Chat />, profile: <Profile />, administration: <Components /> };
   return (
     <AppShell
       appName={t("app.title")}

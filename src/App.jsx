@@ -6,7 +6,7 @@ import { PasswordGateScreen } from "./screens/auth/PasswordGateScreen";
 import { AuthStatusScreen } from "./screens/auth/AuthLayout";
 import AdminConsole from "./admin/AdminConsole";
 import {
-  AppShell, Chat3dIcon, Notes3dIcon, Home3dIcon, Users3dIcon, Clients3dIcon, User3dIcon, Clipboard3dIcon, Settings3dIcon, Bell3dIcon,
+  AppShell, Button, Dashboard, KpiRow, KpiCard, WidgetGrid, Widget, Users3dTileIcon, Clients3dTileIcon, Chat3dIcon, Notes3dIcon, Home3dIcon, Users3dIcon, Clients3dIcon, User3dIcon, Clipboard3dIcon, Settings3dIcon, Bell3dIcon,
   Shield3dIcon, ProfileCard3dIcon, Sliders3dIcon, Meal3dIcon, History3dIcon,
 } from "./ui";
 import { FeedbackBox } from "./screens/shell/FeedbackBox";
@@ -10045,44 +10045,45 @@ export default function CalorieTrackerApp() {
         <div>
           <div>
             {view === "home" && (
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 16 }}>
-                <HomeCard title="Your coaches" accent={TEAL} state={ownerCoaches}>
-                  {(coaches) =>
-                    coaches.length === 0 ? (
-                      <HomeEmptyState>You don't have any coaches yet. Add one from Users.</HomeEmptyState>
-                    ) : (
-                      <div>
-                        <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 28, fontWeight: 700, color: INK }}>
-                          {coaches.length}
-                        </div>
-                        <div style={{ fontSize: 12.5, color: INK_SOFT, marginTop: 4 }}>
-                          {COACH_STATUSES.map((st) => `${coaches.filter((c) => c.status === st).length} ${st}`).join(", ")}
-                        </div>
-                      </div>
-                    )
-                  }
-                </HomeCard>
-                <HomeCard title="Clients" accent={TEAL} state={ownerClients}>
-                  {(ownerClientRows) =>
-                    ownerClientRows.length === 0 ? (
-                      <HomeEmptyState>No clients yet.</HomeEmptyState>
-                    ) : (
-                      <div>
-                        <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 28, fontWeight: 700, color: INK }}>
-                          {ownerClientRows.length}
-                        </div>
-                        <div style={{ fontSize: 12.5, color: INK_SOFT, marginTop: 4 }}>
-                          {COACH_STATUSES.map((st) => `${ownerClientRows.filter((c) => c.status === st).length} ${st}`).join(", ")}
-                        </div>
-                        <button onClick={() => setView("clients")} style={{ ...linkButtonStyle, marginTop: 10 }}>
-                          View all clients →
-                        </button>
-                      </div>
-                    )
-                  }
-                </HomeCard>
-                {renderRemindersCard()}
-              </div>
+              // Owner dashboard. To add a card later: a number goes in
+              // KpiRow as another KpiCard; anything bigger goes in WidgetGrid
+              // as another Widget (size half / third / two-thirds / full).
+              <Dashboard>
+                <KpiRow>
+                  <KpiCard
+                    icon={Users3dTileIcon}
+                    label="Your coaches"
+                    {...homeKpiState(ownerCoaches, (coaches) =>
+                      coaches.length === 0
+                        ? { empty: <>You don't have any coaches yet. Add one from Users.</> }
+                        : {
+                            value: coaches.length,
+                            detail: COACH_STATUSES.map((st) => `${coaches.filter((c) => c.status === st).length} ${st}`).join(", "),
+                          }
+                    )}
+                  />
+                  <KpiCard
+                    icon={Clients3dTileIcon}
+                    label="Clients"
+                    {...homeKpiState(ownerClients, (ownerClientRows) =>
+                      ownerClientRows.length === 0
+                        ? { empty: <>No clients yet.</> }
+                        : {
+                            value: ownerClientRows.length,
+                            detail: COACH_STATUSES.map((st) => `${ownerClientRows.filter((c) => c.status === st).length} ${st}`).join(", "),
+                            action: (
+                              <Button variant="link" onClick={() => setView("clients")}>
+                                View all clients →
+                              </Button>
+                            ),
+                          }
+                    )}
+                  />
+                </KpiRow>
+                <WidgetGrid>
+                  <Widget size="half">{renderRemindersCard()}</Widget>
+                </WidgetGrid>
+              </Dashboard>
             )}
 
             {view === "clients" && (() => {
@@ -10868,34 +10869,40 @@ function OwnerCoachList({ state, rows, emptyText, noMatchText, onViewDetails }) 
   );
 }
 
+// Turns a Home data state ({ status, data, error }) into KpiCard props:
+// loading / error while there is no data, else whatever ok(data) returns.
+function homeKpiState(state, ok) {
+  if (state.status === "error") return { error: state.error };
+  if (state.data == null) return { loading: true };
+  return ok(state.data);
+}
+
 function HomeCard({ title, accent, state, children }) {
   return (
-    <div style={{ ...panelStyle, borderInlineStart: `3px solid ${accent}` }}>
-      <SectionTitle>{title}</SectionTitle>
+    <section className="ct-card ct-card--padded ct-home-card" style={{ "--ct-home-accent": accent }}>
+      <h2 className="ct-subtitle ct-home-card-title">{title}</h2>
       {state.status === "error" ? (
-        <div style={{ padding: "8px 10px", background: RED_SOFT, color: RED, borderRadius: 4, fontSize: 12 }}>{state.error}</div>
+        <div className="ct-alert ct-alert--danger">{state.error}</div>
       ) : state.data == null ? (
-        <div style={{ fontSize: 12, color: INK_SOFT }}>Loading…</div>
+        <div className="ct-hint">Loading…</div>
       ) : (
         children(state.data)
       )}
-    </div>
+    </section>
   );
 }
 
 function HomeEmptyState({ children }) {
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 12.5, color: INK_SOFT }}>
-      <Check size={14} color={GREEN} />
+    <div className="ct-home-empty">
+      <Check aria-hidden="true" />
       {children}
     </div>
   );
 }
 
 function HomeRow({ children }) {
-  return (
-    <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "8px 0", borderTop: `1px solid ${GRID}` }}>{children}</div>
-  );
+  return <div className="ct-home-row">{children}</div>;
 }
 
 function ClientAvatar({ name, url, size = 28 }) {

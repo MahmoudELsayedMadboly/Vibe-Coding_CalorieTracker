@@ -2,3 +2,9 @@ node_modules
 dist
 .env
 .env.local
+
+# macOS metadata
+.DS_Store
+
+# Local Claude worktrees
+.claude/worktrees/

@@ -1,0 +1,236 @@
+{
+  "name": "Calorie Tracker • Grove V5 • Login",
+  "units": "CSS px unless specified. cqw and vw are 1% of the full screen container width and viewport width respectively. svh is 1% of the small viewport height.",
+  "color": {
+    "ink": "#17362A",
+    "accent": "#164B36",
+    "brand": "#143E26",
+    "brandSecond": "#4D7B2A",
+    "labelAndIcon": "#385B46",
+    "field": "#FFFEFAEA",
+    "fieldEdge": "#31583940",
+    "white": "#FFFFFF",
+    "scriptRule": "#47833B",
+    "fallback": "#FFF6E7"
+  },
+  "photo": {
+    "method": "one continuous filled nine-slice, aspect-locked center, see Design.md",
+    "sliceOrder": [
+      "top",
+      "right",
+      "bottom",
+      "left"
+    ],
+    "portrait": {
+      "source": "assets/grove-portrait.png",
+      "native": [
+        846,
+        1860
+      ],
+      "slice": [
+        990,
+        52,
+        150,
+        37
+      ],
+      "center": [
+        757,
+        720
+      ]
+    },
+    "landscape": {
+      "source": "assets/grove-landscape.png",
+      "native": [
+        1672,
+        941
+      ],
+      "slice": [
+        254,
+        875,
+        14,
+        27
+      ],
+      "center": [
+        770,
+        673
+      ]
+    },
+    "mirror": false,
+    "tile": false,
+    "veil": false
+  },
+  "font": {
+    "family": "DM Sans",
+    "weights": [
+      400,
+      700
+    ],
+    "script": "Caveat",
+    "scriptWeight": 400,
+    "bodyLineHeight": 1.4,
+    "brandTracking": "-0.06em",
+    "brandLineHeight": 1.1,
+    "titleWeight": 700,
+    "titleTracking": "-0.045em",
+    "titleLineHeight": 1.25,
+    "captionTracking": "0.03em",
+    "labelSize": 12,
+    "labelLineHeight": 15,
+    "labelTracking": "0.005em",
+    "inputSize": 16,
+    "actionSize": 16,
+    "footerSize": 14,
+    "languageSize": 14
+  },
+  "layout": {
+    "default": {
+      "paddingInline": "7cqw",
+      "paddingTop": "max(safe area top, clamp(18px,4.3svh,54px))",
+      "brandFormGap": "clamp(12px,2.9svh,35px)",
+      "brandSize": "clamp(26px,7.5cqw,39px)",
+      "taglineSize": "clamp(11px,3.06cqw,14px)",
+      "taglineMarginTop": 4,
+      "script": false,
+      "formWidth": "min(100%,345px)",
+      "titleSize": "clamp(22px,6.35cqw,28px)",
+      "fieldGap": 10,
+      "actionExtraTop": 5,
+      "submitSize": [
+        160,
+        44
+      ],
+      "footerMargin": 3
+    },
+    "height760OrLess": {
+      "paddingTop": "max(safe area top,14px)",
+      "brandFormGap": 11,
+      "fieldHeight": 53,
+      "labelTop": 5,
+      "fieldGap": 8,
+      "actionExtraTop": 3
+    },
+    "height650OrLess": {
+      "paddingTop": "max(safe area top,8px)",
+      "brandFormGap": 8,
+      "tagline": false,
+      "titleSize": 21,
+      "actionExtraTop": 1,
+      "footerMargin": 0
+    },
+    "tabletPortrait": {
+      "when": "width >= 630 and height > width",
+      "columns": "1fr 1fr",
+      "paddingInline": "5vw",
+      "gap": "5vw",
+      "paddingTop": "6svh",
+      "brandSize": "4.05vw",
+      "taglineSize": "1.57vw",
+      "scriptSize": "4.4vw",
+      "script": true,
+      "actionExtraTop": 7
+    },
+    "landscape": {
+      "when": "width >= 540 and width >= height",
+      "padding": [
+        "clamp(28px,9svh,140px)",
+        "7cqw",
+        "10px",
+        "5cqw"
+      ],
+      "gap": "2cqw",
+      "brandWidth": "47cqw",
+      "brandSize": "clamp(28px,3.75vw,55px)",
+      "taglineSize": "clamp(11px,1.2vw,17px)",
+      "formWidth": "min(39vw,380px)",
+      "formMarginTop": "clamp(0px,3.5svh,70px)",
+      "titleSize": "clamp(24px,2.55vw,36px)",
+      "fieldGap": 12,
+      "actionExtraTop": 7,
+      "submitSize": [
+        186,
+        46
+      ],
+      "footerMargin": 7,
+      "script": true,
+      "scriptSize": "clamp(26px,2.8vw,44px)",
+      "scriptMarginTop": "clamp(18px,3.5svh,42px)"
+    },
+    "shortLandscape": {
+      "when": "landscape and height <= 650",
+      "padding": [
+        "12px",
+        "4cqw",
+        0,
+        "2cqw"
+      ],
+      "brandWidth": "40vw",
+      "brandSize": "clamp(21px,3.7vw,34px)",
+      "formWidth": "min(49vw,344px)",
+      "formMarginTop": 0,
+      "fieldGap": 7,
+      "actionExtraTop": 1,
+      "fieldMinHeightAbove710": 54,
+      "titleSize": 21,
+      "submitSize": [
+        160,
+        44
+      ],
+      "footerMargin": 2,
+      "script": false,
+      "tagline": true,
+      "taglineSize": "clamp(10px,1.4vw,12px)"
+    }
+  },
+  "field": {
+    "height": 58,
+    "radius": 17,
+    "border": 1,
+    "blur": 7,
+    "paddingStart": 14,
+    "paddingEnd": 12,
+    "icon": 20,
+    "stroke": 1.8,
+    "gap": 12,
+    "labelStart": 47,
+    "labelTop": 8,
+    "inputTopPadding": 16,
+    "focusOutline": 2,
+    "focusOffset": 2,
+    "shadow": "0 3px 12px #311b090a, inset 0 1px 0 #ffffff46",
+    "revealTarget": [
+      44,
+      44
+    ],
+    "revealEndMargin": -6
+  },
+  "button": {
+    "radius": 15,
+    "weight": 700,
+    "fill": "linear-gradient(110deg,#519733,#14532f 80%)",
+    "padding": [
+      8,
+      16
+    ],
+    "shadow": "inset 0 1px 0 #ffffff33,0 3px 0 color-mix(in srgb,#164b36,black 23%),0 7px 14px #234a3512",
+    "leafFill": "#DEFCAF32",
+    "leafOpacity": 0.7,
+    "hoverY": -2,
+    "pressY": 2,
+    "pressScale": 0.98,
+    "durationMs": 180
+  },
+  "integrationGuidance": {
+    "minimumHitArea": 44,
+    "fallbackField": "#FFFEFA",
+    "messageError": [
+      "#A13A2E",
+      "#F5E0DC"
+    ],
+    "messageNotice": [
+      "#146B6B",
+      "#DCEAE8"
+    ],
+    "busyOpacity": 0.6,
+    "reducedMotionDurationMs": 0
+  }
+}

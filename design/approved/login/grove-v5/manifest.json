@@ -1,0 +1,43 @@
+{
+  "designId": "CT-LOGIN-GROVE-V5",
+  "designStatus": "approved",
+  "approvedBy": "Mahmoud",
+  "approvalDate": "2026-12-19",
+  "scope": "Signed-out login presentation only, mobile-first PWA",
+  "supersedes": "All earlier login design proposals, including Grove V3 and V4",
+  "repository": "MahmoudELsayedMadboly/Vibe-Coding_CalorieTracker",
+  "recipient": "CT-Frontend",
+  "nextAction": "Review and submit implementation plan for approval. No coding authorized by this package.",
+  "start": "START-HERE.md",
+  "reference": "reference/Grove-V5-Preview.html",
+  "specifications": [
+    "spec/Design.md",
+    "spec/grove.tokens.json",
+    "spec/Integration.md",
+    "spec/Copy.json",
+    "spec/Acceptance.md"
+  ],
+  "mockups": {
+    "mockups/Mobile.png": [
+      390,
+      844
+    ],
+    "mockups/Compact.png": [
+      320,
+      568
+    ],
+    "mockups/Landscape.png": [
+      844,
+      390
+    ],
+    "mockups/Tablet.png": [
+      768,
+      900
+    ],
+    "mockups/Desktop.png": [
+      1280,
+      800
+    ]
+  },
+  "checksums": "SHA256SUMS.txt"
+}

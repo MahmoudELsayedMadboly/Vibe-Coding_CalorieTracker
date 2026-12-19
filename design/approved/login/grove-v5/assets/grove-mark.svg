@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="34" height="35" viewBox="0 0 34 35" fill="none">
+ <defs>
+ <linearGradient id="groveLight" x1=".07" y1="0" x2=".93" y2="1"><stop stop-color="#b8ec6f"/><stop offset="1" stop-color="#4bb872"/></linearGradient>
+ <linearGradient id="groveDark" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#164b36"/><stop offset="1" stop-color="#74c69d"/></linearGradient>
+ </defs>
+ <path d="M2.8125 8A15.1875 20.25 0 0 1 18 28.25V29.1875A2.8125 2.8125 0 0 1 15.1875 32A15.1875 20.25 0 0 1 0 11.75V10.8125A2.8125 2.8125 0 0 1 2.8125 8" fill="url(#groveLight)"/>
+ <path d="M33.05 2H33.24Q34 2 34 3.2V3.5A18.05 28.5 0 0 1 15.95 32H15.76Q15 32 15 30.8V30.5A18.05 28.5 0 0 1 33.05 2" fill="url(#groveDark)"/>
+</svg>

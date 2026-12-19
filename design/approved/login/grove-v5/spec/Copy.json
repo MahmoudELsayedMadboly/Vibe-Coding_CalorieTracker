@@ -1,0 +1,117 @@
+{
+  "suggestedKeysForPlan": {
+    "auth.welcome": [
+      "Welcome back!",
+      "مرحبًا بعودتك!"
+    ],
+    "auth.emailAddress": [
+      "Email address",
+      "البريد الإلكتروني"
+    ],
+    "auth.showPassword": [
+      "Show password",
+      "إظهار كلمة المرور"
+    ],
+    "auth.hidePassword": [
+      "Hide password",
+      "إخفاء كلمة المرور"
+    ],
+    "auth.brandName": [
+      "Calorie Tracker",
+      "Calorie Tracker"
+    ],
+    "auth.tagline": [
+      "Eat Smart   ·   Track Better   ·   Live Healthier",
+      "Eat Smart   ·   Track Better   ·   Live Healthier"
+    ],
+    "auth.journeyFirst": [
+      "Your Nutrition Journey",
+      "Your Nutrition Journey"
+    ],
+    "auth.journeySecond": [
+      "Starts Here",
+      "Starts Here"
+    ]
+  },
+  "languageOrder": [
+    "en",
+    "ar"
+  ],
+  "notes": "Exact English branding remains LTR as in V5. The proposed key names are illustrative. Reuse current keys wherever their use and text match. Never copy demo text.",
+  "existingKeys": {
+    "auth.logIn": [
+      "Log in",
+      "تسجيل الدخول"
+    ],
+    "auth.signUp": [
+      "Sign up",
+      "إنشاء حساب"
+    ],
+    "auth.password": [
+      "Password",
+      "كلمة المرور"
+    ],
+    "auth.signupTitle": [
+      "Create an account",
+      "إنشاء حساب"
+    ],
+    "auth.haveAccount": [
+      "Already have an account?",
+      "لديك حساب بالفعل؟"
+    ],
+    "auth.noAccount": [
+      "Don't have an account?",
+      "ليس لديك حساب؟"
+    ],
+    "auth.signupNotice": [
+      "Account created. If email confirmation is required, check your inbox before logging in.",
+      "تم إنشاء الحساب. إذا كان تأكيد البريد الإلكتروني مطلوبًا، فتحقّق من بريدك الوارد قبل تسجيل الدخول."
+    ],
+    "auth.errors": [
+      {
+        "missingFields": "Enter both an email and a password.",
+        "alreadySignedUp": "This email is already signed up. Please log in instead.",
+        "invalidCredentials": "Incorrect email or password.",
+        "emailNotConfirmed": "Confirm your email address first, using the link in your inbox.",
+        "rateLimited": "Too many attempts. Wait a minute and try again.",
+        "weakPassword": "This password is too weak. Choose a stronger one.",
+        "samePassword": "The new password must be different from your current one.",
+        "signupDisabled": "Sign-up is currently closed."
+      },
+      {
+        "missingFields": "أدخل البريد الإلكتروني وكلمة المرور.",
+        "alreadySignedUp": "هذا البريد الإلكتروني مسجّل بالفعل. يرجى تسجيل الدخول بدلًا من ذلك.",
+        "invalidCredentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+        "emailNotConfirmed": "أكّد بريدك الإلكتروني أولًا من خلال الرابط المرسل إلى بريدك الوارد.",
+        "rateLimited": "محاولات كثيرة جدًا. انتظر دقيقة ثم حاول مرة أخرى.",
+        "weakPassword": "كلمة المرور هذه ضعيفة جدًا. اختر كلمة مرور أقوى.",
+        "samePassword": "يجب أن تختلف كلمة المرور الجديدة عن كلمة مرورك الحالية.",
+        "signupDisabled": "التسجيل مغلق حاليًا."
+      }
+    ],
+    "language.ar": [
+      "العربية",
+      "العربية"
+    ],
+    "language.en": [
+      "English",
+      "English"
+    ],
+    "language.loadError": [
+      "Couldn't load that language. Check your connection and try again.",
+      "تعذّر تحميل هذه اللغة. تحقّق من اتصالك وحاول مرة أخرى."
+    ],
+    "password.rules": [
+      "At least 8 characters, with an uppercase letter, lowercase letter, number, and special character.",
+      "8 أحرف على الأقل، وتتضمن حرفًا إنجليزيًا كبيرًا وحرفًا إنجليزيًا صغيرًا ورقمًا ورمزًا خاصًا."
+    ],
+    "common.pleaseWait": [
+      "Please wait…",
+      "يرجى الانتظار…"
+    ],
+    "common.genericError": [
+      "Something went wrong.",
+      "حدث خطأ ما. يرجى المحاولة مرة أخرى."
+    ]
+  }
+}
